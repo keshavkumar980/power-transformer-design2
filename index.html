@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Transformer Winding & Manufacturing Portal - Er. KSG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #0284c7;
+            --accent-glow: #00d2ff;
+            --accent-hover: #0369a1;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #334155;
+            --text-dark: #0f172a;
+            --border: #cbd5e0;
+            --danger: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --top-tag: #dc2626;
+            --btm-tag: #16a34a;
+            --gradient-primary: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0369a1 100%);
+            --gradient-accent: linear-gradient(135deg, #0284c7 0%, #00d2ff 100%);
+            --gradient-card-header: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+
+        body.dark-mode {
+            --bg-light: #060913;
+            --card-bg: #0f172a;
+            --text-main: #94a3b8;
+            --text-dark: #f8fafc;
+            --border: #1e293b;
+            --gradient-primary: linear-gradient(135deg, #020617 0%, #0b0f19 100%);
+            --gradient-card-header: linear-gradient(135deg, #020617 0%, #1e293b 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        /* 1. FULLSCREEN LOGIN PAGE */
+        .login-fullscreen-wrapper {
+            display: flex; justify-content: center; align-items: center; min-height: 100vh;
+            background-size: cover; background-position: center; background-attachment: fixed;
+            transition: background-image 1.2s ease-in-out; padding: 1.5rem;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 2000;
+        }
+
+        .login-fullscreen-wrapper::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(15, 23, 42, 0.45); backdrop-filter: brightness(1.2) contrast(1.1); z-index: 0;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(16px); width: 100%; max-width: 440px;
+            padding: 2.2rem 2rem; border-radius: 16px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent-glow); position: relative; z-index: 1;
+        }
+
+        .login-card h2 { font-size: 1.6rem; font-weight: 800; text-align: center; margin-bottom: 0.2rem; color: var(--primary); }
+        .login-card .subtitle { text-align: center; color: var(--accent); font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.25rem; }
+        .login-form-group { margin-bottom: 1rem; }
+        .login-form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: #475569; margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+        .login-card input { width: 100%; padding: 0.65rem 0.85rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.9rem; background: #ffffff; color: var(--text-dark); font-weight: 500; }
+
+        .captcha-flex-row { display: flex; gap: 0.5rem; align-items: center; }
+        .login-card .captcha-box {
+            background: var(--gradient-primary); border: 1px solid #00d2ff; color: #00d2ff; font-weight: 700;
+            font-family: monospace; padding: 0.5rem 0.85rem; font-size: 1.1rem; border-radius: 6px; letter-spacing: 4px; user-select: none; text-align: center; flex-grow: 1;
+        }
+        .captcha-refresh-btn { background-color: #e2e8f0; color: #475569; border: 1px solid var(--border); padding: 0.5rem; font-size: 1rem; font-weight: bold; border-radius: 6px; cursor: pointer; width: 40px; height: 40px; }
+        .login-btn-submit { width: 100%; background: var(--gradient-accent); color: #0f172a; border: none; padding: 0.8rem; font-size: 0.95rem; font-weight: 800; border-radius: 6px; cursor: pointer; margin-top: 0.4rem; }
+
+        .quote-container {
+            margin-top: 1.2rem; padding: 0.85rem 1rem; background: rgba(15, 23, 42, 0.05);
+            border-left: 3px solid var(--accent-glow); border-radius: 0 6px 6px 0; min-height: 65px; display: flex; flex-direction: column; justify-content: center;
+        }
+        .quote-text { font-size: 0.78rem; font-style: italic; color: #1e293b; font-weight: 600; line-height: 1.35; }
+        .quote-author { display: block; text-align: right; font-size: 0.7rem; font-style: normal; font-weight: 700; color: var(--accent); margin-top: 4px; }
+
+        /* 2. MAIN DASHBOARD CONTENT */
+        .main-portal-content { display: none; width: 100%; }
+
+        .navbar-top {
+            background: var(--gradient-primary); color: #ffffff; padding: 0.75rem 1.8rem;
+            display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); border-bottom: 1px solid rgba(0, 210, 255, 0.2);
+        }
+        .brand-title { display: flex; align-items: center; gap: 10px; }
+        .brand-title h2 { font-size: 1.15rem; font-weight: 800; letter-spacing: 0.5px; color: #ffffff; }
+        .brand-badge { background: rgba(0, 210, 255, 0.15); color: #00d2ff; border: 1px solid rgba(0, 210, 255, 0.3); font-size: 0.7rem; font-weight: 800; padding: 2px 8px; border-radius: 4px; text-transform: uppercase; }
+
+        .user-nav-badge {
+            display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.08);
+            padding: 4px 12px 4px 6px; border-radius: 25px; border: 1px solid rgba(255,255,255,0.15); cursor: pointer; transition: all 0.2s ease;
+        }
+        .user-nav-badge:hover { background: rgba(255, 255, 255, 0.2); border-color: var(--accent-glow); transform: scale(1.02); }
+        .user-avatar-img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 2px solid #00d2ff; }
+        .user-info-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .user-name-title { font-size: 0.8rem; font-weight: 800; color: #f8fafc; }
+        .user-desig-title { font-size: 0.68rem; font-weight: 600; color: #00d2ff; }
+
+        .nav-center-time {
+            display: flex; align-items: center; gap: 12px; background: rgba(255, 255, 255, 0.08);
+            padding: 6px 16px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .clock-display { font-size: 1.1rem; font-weight: 800; font-family: monospace; color: #00d2ff; letter-spacing: 1px; }
+        .date-display { font-size: 0.8rem; font-weight: 600; color: #94a3b8; border-left: 1px solid rgba(255,255,255,0.2); padding-left: 10px; }
+
+        .action-group-right { display: flex; gap: 0.75rem; align-items: center; }
+
+        .nav-search-box { position: relative; display: flex; align-items: center; }
+        .nav-search-input {
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #ffffff;
+            padding: 0.4rem 0.85rem 0.4rem 2rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; outline: none; width: 170px; transition: all 0.3s ease;
+        }
+        .nav-search-input::placeholder { color: #94a3b8; }
+        .nav-search-input:focus { width: 220px; background: rgba(255, 255, 255, 0.2); border-color: var(--accent-glow); box-shadow: 0 0 10px rgba(0, 210, 255, 0.3); }
+        .nav-search-icon { position: absolute; left: 8px; font-size: 0.75rem; color: #94a3b8; pointer-events: none; }
+
+        .night-mode-toggle-btn {
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #f1f5f9;
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s ease;
+        }
+        .night-mode-toggle-btn:hover { background: rgba(255, 255, 255, 0.25); color: #fde047; transform: scale(1.08); }
+
+        .settings-btn {
+            background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.25); color: #00d2ff;
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: all 0.2s ease;
+        }
+        .settings-btn:hover { background: rgba(0, 210, 255, 0.25); transform: rotate(45deg); }
+        .btn-nav-print { background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.2); padding: 0.45rem 0.85rem; font-size: 0.8rem; font-weight: 600; border-radius: 6px; cursor: pointer; }
+        .btn-nav-logout { background-color: var(--danger); color: #ffffff; border: none; padding: 0.45rem 0.85rem; font-size: 0.8rem; font-weight: 700; border-radius: 6px; cursor: pointer; }
+
+        .portal-hero-banner {
+            background: var(--gradient-primary); color: white; padding: 1.5rem 2rem; border-bottom: 3px solid var(--accent-glow);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .portal-hero-banner h1 { font-size: 1.4rem; font-weight: 800; }
+        .portal-hero-banner p { font-size: 0.82rem; color: #94a3b8; }
+
+        main.dashboard-container { width: 100%; padding: 1.5rem; }
+
+        .dept-grid-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+        .dept-grid-section-header h2 { font-size: 1.25rem; font-weight: 800; color: var(--text-dark); border-left: 5px solid var(--accent-glow); padding-left: 10px; }
+
+        .dept-card-container-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; margin-bottom: 2rem; }
+        .dept-rectangular-card {
+            background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); display: flex; flex-direction: column; justify-content: space-between; min-height: 180px; transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .dept-rectangular-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); border-color: var(--accent-glow); }
+        .dept-card-top-row { display: flex; justify-content: space-between; align-items: center; }
+        .dept-title-tag { font-size: 1.2rem; font-weight: 900; color: var(--accent-glow); letter-spacing: 0.5px; }
+        .dept-status-badge { background: rgba(16, 185, 129, 0.15); color: #10b981; padding: 3px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; text-transform: uppercase; }
+        .status-draft { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+        .status-submitted { background: rgba(16, 185, 129, 0.15); color: var(--success); }
+        .dept-card-body-text { font-size: 0.82rem; color: var(--text-main); margin: 10px 0; line-height: 1.4; }
+        .dept-card-action-bar { display: flex; gap: 8px; margin-top: 10px; }
+        .btn-dept-action { background: var(--gradient-accent); color: #0f172a; border: none; padding: 8px 12px; font-size: 0.78rem; font-weight: 800; border-radius: 6px; cursor: pointer; flex-grow: 1; text-align: center; }
+        .btn-dept-delete { background: transparent; color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3); padding: 8px; font-size: 0.78rem; font-weight: 700; border-radius: 6px; cursor: pointer; }
+
+        /* SUBMITTED DESIGNS DIRECTORY */
+        .submitted-designs-container { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        .submitted-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 10px; }
+        .submitted-table th, .submitted-table td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+        .submitted-table th { background: var(--primary); color: white; font-weight: 700; }
+
+        /* MOVABLE CALENDAR STYLING */
+        .mini-calendar-box { background: var(--card-bg); padding: 10px; border-radius: 8px; }
+        .cal-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .cal-nav-btn { background: var(--bg-light); border: 1px solid var(--border); color: var(--text-dark); width: 28px; height: 28px; border-radius: 50%; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+        .cal-nav-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+        .cal-day-name { font-size: 0.72rem; font-weight: 800; color: var(--accent); padding-bottom: 4px; }
+        .cal-date-cell { font-size: 0.78rem; font-weight: 600; padding: 6px 0; border-radius: 4px; color: var(--text-dark); background: var(--bg-light); border: 1px solid transparent; }
+        .cal-date-cell.empty { background: transparent; border: none; }
+        .cal-date-cell.today { background: var(--accent); color: #ffffff; font-weight: 800; border-color: var(--accent-glow); }
+        .cal-date-cell:hover:not(.empty) { border-color: var(--accent); cursor: pointer; }
+
+        /* WINDING TYPE SELECTION MODAL GATEWAY */
+        .winding-gateway-modal {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(8px);
+            z-index: 5000; display: none; justify-content: center; align-items: center; padding: 1.5rem;
+        }
+        .winding-gateway-card {
+            background: var(--card-bg); border: 2px solid var(--accent-glow); border-radius: 16px;
+            width: 100%; max-width: 550px; padding: 2rem; box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+        .winding-gateway-card h2 { font-size: 1.3rem; font-weight: 900; color: var(--text-dark); margin-bottom: 0.5rem; }
+        .winding-gateway-card p { font-size: 0.82rem; color: var(--text-main); margin-bottom: 1.5rem; }
+        
+        .winding-type-option-btn {
+            width: 100%; text-align: left; background: var(--bg-light); border: 1.5px solid var(--border);
+            padding: 12px 16px; border-radius: 8px; font-size: 0.9rem; font-weight: 800; color: var(--text-dark);
+            margin-bottom: 10px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            transition: all 0.2s ease;
+        }
+        .winding-type-option-btn:hover { border-color: var(--accent-glow); background: rgba(2, 132, 199, 0.08); transform: translateX(4px); }
+        .winding-type-option-btn.active-portal { border-color: #10b981; background: rgba(16, 185, 129, 0.08); color: #047857; }
+
+        /* 3. FULL WINDING SUITE PORTAL WORKSPACE MODAL */
+        .fullscreen-entry-modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-light); z-index: 5500; 
+            overflow: hidden;
+            padding: 1.25rem; 
+            display: none;
+        }
+        .modal-central-workspace-card {
+            background: var(--card-bg); max-width: 1550px; width: 100%; margin: 0 auto; padding: 1.25rem;
+            border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            height: calc(100vh - 2.5rem);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+
+        .workspace-dual-split { 
+            display: grid; grid-template-columns: 390px 1fr; gap: 1.5rem; 
+            flex-grow: 1;
+            min-height: 0;
+        }
+        
+        .scroll-pane {
+            overflow-y: auto;
+            height: 100%;
+            padding-right: 12px;
+            padding-bottom: 20px;
+        }
+
+        .scroll-pane::-webkit-scrollbar { width: 7px; height: 7px; }
+        .scroll-pane::-webkit-scrollbar-track { background: rgba(0,0,0,0.03); border-radius: 10px; }
+        .scroll-pane::-webkit-scrollbar-thumb { background: #cbd5e0; border-radius: 10px; border: 1px solid transparent; background-clip: padding-box; }
+        .scroll-pane::-webkit-scrollbar-thumb:hover { background: #94a3b8; border: 1px solid transparent; background-clip: padding-box; }
+
+        .panel-card { background: var(--card-bg); padding: 1.25rem; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 1.25rem; }
+        .panel-card-header-gradient { background: var(--gradient-card-header); color: #ffffff; padding: 10px 14px; border-radius: 6px 6px 0 0; margin: -1.25rem -1.25rem 1.25rem -1.25rem; font-size: 0.95rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(0, 210, 255, 0.2); }
+
+        .form-group-calc { margin-bottom: 10px; }
+        .form-group-calc label { display: block; font-size: 0.78rem; font-weight: 700; margin-bottom: 3px; color: var(--text-main); }
+        .form-group-calc input, .form-group-calc select, .form-group-calc textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 0.85rem; font-weight: 600; background: var(--bg-light); color: var(--text-dark); }
+
+        .highlight-box { background: rgba(2, 132, 199, 0.06); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(0, 210, 255, 0.25); margin-bottom: 10px; }
+        .btn { background-color: var(--primary); color: white; border: none; padding: 8px 12px; cursor: pointer; border-radius: 6px; font-weight: 700; width: 100%; font-size: 0.85rem; transition: transform 0.2s ease; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-adjust { background: var(--gradient-accent); color: #0f172a; margin-top: 8px; }
+
+        .summary-bar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; background: var(--card-bg); padding: 12px; border: 1px solid var(--border); margin-bottom: 12px; font-weight: 700; border-left: 5px solid var(--accent-glow); font-size: 0.82rem; border-radius: 8px; }
+        .summary-bar div { text-align: center; }
+        .summary-bar span { display: block; font-size: 1rem; font-weight: 800; margin-top: 2px; }
+
+        .turn-alert-box { padding: 10px 15px; border-radius: 8px; font-weight: 700; font-size: 0.88rem; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .alert-success { background: #f0fff4; border: 2px solid #38a169; color: #22543d; }
+        .alert-danger { background: #fff5f5; border: 2px solid #e53e3e; color: #9b2c2c; }
+        .alert-warning { background: #fffaf0; border: 2px solid #dd6b20; color: #7b341e; }
+
+        .diagram-card-container { background: var(--card-bg); padding: 15px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 15px; overflow-x: auto; position: relative;}
+        .diagram-card-container:fullscreen {
+            background-color: #ffffff; padding: 2rem; width: 100vw; height: 100vh; overflow: auto; display: block;
+        }
+
+        .legend-box { display: flex; gap: 20px; align-items: center; font-size: 0.8rem; font-weight: 700; margin-top: 6px; margin-bottom: 12px; background: #0f172a; color: #ffffff; padding: 8px 14px; border-radius: 6px; border: 1px solid rgba(0, 210, 255, 0.2); }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .leg-line-od { width: 24px; height: 3.5px; background-color: #ef4444; }
+        .leg-line-id { width: 24px; height: 0px; border-top: 3.5px dotted #eab308; }
+
+        table.winding-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; background: var(--card-bg); border-radius: 8px; overflow: hidden; }
+        table.winding-table th, table.winding-table td { border: 1px solid var(--border); padding: 6px 8px; text-align: center; }
+        table.winding-table th { background-color: var(--primary); color: white; font-weight: 700; position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 2px rgba(0,0,0,0.1); }
+        .in-num { width: 65px; text-align: center; padding: 3px; border: 1px solid var(--border); border-radius: 4px; font-weight: 700; background: var(--bg-light); color: var(--text-dark); }
+        .select-tag { width: 95px; text-align: center; padding: 3px; border: 1px solid var(--border); border-radius: 4px; font-weight: 700; background: var(--bg-light); color: var(--text-dark); }
+
+        .modal-overlay-settings {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(8px);
+            z-index: 6000; display: none; justify-content: center; align-items: center;
+        }
+        .settings-card {
+            background: var(--card-bg); border: 2px solid var(--accent-glow); border-radius: 16px;
+            width: 100%; max-width: 580px; padding: 1.8rem; box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .settings-card h3 {
+            font-size: 1.2rem; font-weight: 800; color: var(--text-dark); margin-bottom: 1rem;
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 8px;
+        }
+        .settings-tabs-bar { display: flex; gap: 8px; border-bottom: 2px solid var(--border); margin-bottom: 1rem; flex-wrap: wrap; }
+        .tab-btn { padding: 6px 10px; font-size: 0.78rem; font-weight: 700; cursor: pointer; background: none; border: none; color: var(--text-main); border-bottom: 3px solid transparent; margin-bottom: -2px; }
+        .tab-btn.active { color: var(--accent-glow); border-bottom-color: var(--accent-glow); }
+        .settings-section-content { display: none; }
+        .settings-section-content.active { display: block; }
+
+        .profile-avatar-preview-box { display: flex; align-items: center; gap: 15px; margin-bottom: 1rem; background: var(--bg-light); padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+        .preview-avatar-large { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent-glow); }
+        .file-upload-wrapper { display: flex; flex-direction: column; gap: 4px; flex-grow: 1; }
+        .file-upload-input { font-size: 0.78rem; color: var(--text-dark); cursor: pointer; }
+        .file-upload-input::file-selector-button { background: var(--primary); color: white; border: none; padding: 5px 10px; border-radius: 4px; font-weight: 700; font-size: 0.75rem; cursor: pointer; margin-right: 8px; }
+
+        .settings-row { margin-bottom: 1rem; }
+        .settings-row label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+        .settings-row select, .settings-row input[type="text"], .settings-row input[type="password"] { width: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg-light); color: var(--text-dark); font-size: 0.85rem; font-weight: 600; }
+
+        .theme-swatch-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+        .theme-swatch { height: 38px; border-radius: 6px; cursor: pointer; border: 2px solid transparent; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; }
+        .swatch-1 { background: linear-gradient(135deg, #0f172a, #00d2ff); }
+        .swatch-2 { background: linear-gradient(135deg, #1e1b4b, #6366f1); }
+        .swatch-3 { background: linear-gradient(135deg, #064e3b, #10b981); }
+        .swatch-4 { background: linear-gradient(135deg, #78350f, #f59e0b); }
+        .swatch-5 { background: linear-gradient(135deg, #581c87, #d946ef); }
+        .swatch-6 { background: linear-gradient(135deg, #18181b, #64748b); }
+
+        .user-mgmt-table { width: 100%; border-collapse: collapse; font-size: 0.75rem; margin-top: 8px; }
+        .user-mgmt-table th, .user-mgmt-table td { border: 1px solid var(--border); padding: 6px; text-align: left; }
+        .user-mgmt-table th { background: var(--bg-light); color: var(--text-dark); font-weight: 700; }
+        .user-status-badge { padding: 2px 6px; border-radius: 4px; font-weight: 800; font-size: 0.68rem; }
+        .status-active { background: #dcfce7; color: #166534; }
+        .status-blocked { background: #fee2e2; color: #991b1b; }
+
+        .settings-footer-btn { display: flex; gap: 10px; margin-top: 1.5rem; }
+
+        @media print {
+            body { background: white !important; color: black !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+            body > *:not(#windingSuiteModal) { display: none !important; }
+            .login-fullscreen-wrapper, .winding-gateway-modal, #fullscreenFormModal, #settingsModal { display: none !important; }
+            
+            body.print-mode-design .modal-central-workspace-card,
+            body.print-mode-formal .modal-central-workspace-card { height: auto !important; overflow: visible !important; display: block !important; }
+            
+            body.print-mode-design .workspace-dual-split,
+            body.print-mode-formal .workspace-dual-split { height: auto !important; display: block !important; overflow: visible !important; }
+            
+            body.print-mode-design .scroll-pane,
+            body.print-mode-formal .scroll-pane { overflow: visible !important; height: auto !important; padding-right: 0 !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. FULLSCREEN LOGIN PAGE -->
+    <div id="loginScreen" class="login-fullscreen-wrapper">
+        <div class="login-card">
+            <h2>System Authentication</h2>
+            <div class="subtitle">Power Transformer Portal • Er. KSG</div>
+            
+            <form onsubmit="handleValidation(event)">
+                <div class="login-form-group">
+                    <label for="usr">OPERATOR USERNAME</label>
+                    <input type="text" id="usr" placeholder="Enter owner/user username" required autocomplete="off">
+                </div>
+                
+                <div class="login-form-group">
+                    <label for="pwd">SECURITY PASSWORD</label>
+                    <input type="password" id="pwd" placeholder="Enter security password" required>
+                </div>
+                
+                <div class="login-form-group">
+                    <label for="captchaInput">CAPTCHA VERIFICATION</label>
+                    <div class="captcha-flex-row">
+                        <div id="captchaDisplay" class="captcha-box">----</div>
+                        <button type="button" class="captcha-refresh-btn" onclick="generateCaptcha()" title="Refresh Captcha">⟳</button>
+                        <input type="text" id="captchaInput" style="width: 110px; flex-grow: 0;" placeholder="Code" required autocomplete="off">
+                    </div>
+                </div>
+                
+                <button type="submit" class="login-btn-submit">Verify & Access System</button>
+            </form>
+
+            <div class="quote-container">
+                <p id="quoteText" class="quote-text">Loading engineering principles...</p>
+                <span id="quoteAuthor" class="quote-author">— Standard</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MAIN APPLICATION WORKSPACE PORTAL -->
+    <div id="portalContent" class="main-portal-content">
+        
+        <nav class="navbar-top">
+            <div class="brand-title">
+                <h2>POWER TRANSFORMER PORTAL</h2>
+                <span class="brand-badge">Er. KSG</span>
+            </div>
+
+            <div class="nav-center-time">
+                <div class="user-nav-badge" onclick="openSettingsModal('userTab')" title="Click to view/edit User Profile Settings">
+                    <img id="navAvatarImg" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" class="user-avatar-img" alt="User Profile">
+                    <div class="user-info-text">
+                        <span id="navUserName" class="user-name-title">Er. KSG</span>
+                        <span id="navUserDesig" class="user-desig-title">Chief Design Engineer</span>
+                    </div>
+                </div>
+
+                <div id="liveClock" class="clock-display">00:00:00 AM</div>
+                <div id="liveDate" class="date-display">Loading date...</div>
+            </div>
+
+            <div class="action-group-right">
+                <div class="nav-search-box">
+                    <span class="nav-search-icon">🔍</span>
+                    <input type="text" id="globalNavSearch" class="nav-search-input" placeholder="Search..." oninput="handleGlobalSearch(this.value)">
+                </div>
+
+                <button class="night-mode-toggle-btn" onclick="toggleNightMode()" title="Toggle Dark/Night Mode">
+                    <span id="nightModeIcon">🌙</span>
+                </button>
+                
+                <button class="settings-btn" id="settingsMenuBtn" onclick="openSettingsModal()" title="System Settings & Admin Access" style="display:none;">
+                    ⚙️
+                </button>
+
+                <button class="btn-nav-print" onclick="window.print()">🖨️ Print Dashboard</button>
+                <button class="btn-nav-logout" onclick="terminateSession()">Logout</button>
+            </div>
+        </nav>
+
+        <div class="portal-hero-banner">
+            <div>
+                <h1>Industrial Transformer Manufacturing & Winding Portal</h1>
+                <p>Central Operations Overview: CORE, WINDING, CCA, TANKING & TESTING DEPARTMENTS</p>
+            </div>
+        </div>
+
+        <main class="dashboard-container">
+            
+            <div class="dept-grid-section-header">
+                <h2>🏭 Manufacturing Departments Overview</h2>
+                <button class="btn owner-only-control" id="addSectorBtn" style="display:none; width:auto; padding:6px 14px; background:var(--accent);" onclick="addNewDepartmentBlock()">＋ Add New Sector</button>
+            </div>
+
+            <!-- SUBMITTED & DRAFTED DESIGNS DIRECTORY -->
+            <div class="submitted-designs-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <h3 style="font-size: 1.1rem; font-weight: 800; color: var(--text-dark);">📁 Submitted & Drafted Winding Designs Directory</h3>
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--accent);" id="submittedCountBadge">0 Records</span>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-main); margin-bottom: 10px;">Designs closed without submitting auto-save to drafts. Click modify to reopen and edit anytime.</p>
+                <table class="submitted-table">
+                    <thead>
+                        <tr>
+                            <th>Job No</th>
+                            <th>Customer</th>
+                            <th>Architecture / Type</th>
+                            <th>Turns / Discs</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submittedDirectoryBody">
+                        <tr><td colspan="6" style="text-align: center; color: #94a3b8;">No records found. Open Winding Sector to start.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="dept-card-container-grid" id="departmentsGridContainer"></div>
+
+            <!-- FIXED SPREADED LAYOUT & MOVABLE CALENDAR CONTAINER -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; margin-top: 1rem; align-items: start;">
+                <div class="panel-card" style="margin-bottom:0;">
+                    <div class="panel-card-header-gradient">
+                        <span>Calendar & Shift Schedule</span>
+                        <button class="btn" style="width:auto; padding:2px 8px; font-size:0.72rem; background:var(--accent);" onclick="jumpToCurrentMonth()">📅 Today</button>
+                    </div>
+                    <div class="mini-calendar-box">
+                        <div class="cal-header-row">
+                            <button class="cal-nav-btn" onclick="changeMonth(-1)">❮</button>
+                            <span style="font-weight:800; font-size:0.85rem; color:var(--accent);" id="calMonthYear">AUGUST 2026</span>
+                            <button class="cal-nav-btn" onclick="changeMonth(1)">❯</button>
+                        </div>
+                        <div class="cal-grid" id="calendarGrid"></div>
+                    </div>
+                </div>
+
+                <div class="panel-card" style="margin-bottom:0;">
+                    <div class="panel-card-header-gradient">
+                        <span>Quality Control & Log Metrics</span>
+                        <span>📋 Active Standards</span>
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-main); line-height:1.6;">
+                        <p><strong>• Core Lamination Burr Limit:</strong> &lt; 20 Micron</p>
+                        <p><strong>• Disc Spacer Alignment Tolerance:</strong> ±0.5 mm</p>
+                        <p><strong>• Insulation Oil Moisture Limit:</strong> &lt; 10 PPM</p>
+                        <p><strong>• Winding Resistance Unbalance:</strong> &lt; 0.5%</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- WINDING TYPE SELECTION MODAL GATEWAY -->
+    <div id="windingGatewayModal" class="winding-gateway-modal">
+        <div class="winding-gateway-card">
+            <h2>⚡ Select Winding Architecture</h2>
+            <p>Choose the transformer winding type you want to configure and design:</p>
+            
+            <button class="winding-type-option-btn active-portal" onclick="selectWindingTypeAndOpenPortal('continous_disc')">
+                <span>1. Continuous Disc Winding (Single Conductor)</span> <span>⚡ Open Portal →</span>
+            </button>
+            <button class="winding-type-option-btn" onclick="selectWindingTypeAndOpenPortal('interleaved_disc')">
+                <span>2. Interleaved Disc Winding</span> <span>🔒 Setup</span>
+            </button>
+            <button class="winding-type-option-btn" onclick="selectWindingTypeAndOpenPortal('helical_screw')">
+                <span>3. Helical / Screw Winding</span> <span>🔒 Setup</span>
+            </button>
+            <button class="winding-type-option-btn" onclick="selectWindingTypeAndOpenPortal('layer_winding')">
+                <span>4. Layer Winding</span> <span>🔒 Setup</span>
+            </button>
+
+            <div style="text-align: right; margin-top: 1.5rem;">
+                <button class="btn" style="width: auto; padding: 6px 16px; background: var(--danger);" onclick="closeWindingGateway()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. DEDICATED WINDING SUITE PORTAL WORKSPACE MODAL -->
+    <div id="windingSuiteModal" class="fullscreen-entry-modal-overlay">
+        <div class="modal-central-workspace-card">
+            
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:15px; flex-shrink: 0;" class="no-print print-header-hide">
+                <div>
+                    <h2 style="color:var(--text-dark); font-size:1.3rem; font-weight:800;">⚡ WINDING DESIGN & SCHEMATIC WORKSPACE</h2>
+                    <p style="font-size:0.78rem; color:#64748b;" id="activeWindingSubtitle">Continuous Disc Architecture • Disc-by-Disc Turns Adjuster</p>
+                </div>
+                <div style="display:flex; gap:8px; align-items:center;">
+                    <div style="display:flex; align-items:center; gap:4px; background:var(--bg-light); border:1px solid var(--border); padding:2px 6px; border-radius:6px; height:100%;">
+                        <label style="font-size:0.72rem; font-weight:700; color:var(--text-dark);">Scale:</label>
+                        <input type="number" id="svgTextScale" value="1" step="0.1" min="0.5" style="width:40px; padding:2px; border:none; background:transparent; font-weight:bold; outline:none; text-align:center;" oninput="recalculate()">
+                    </div>
+                    <!-- TOP HEADER ACTION BUTTONS -->
+                    <button class="btn" style="width:auto; padding:6px 12px; background:var(--warning); color:#0f172a; font-size:0.78rem;" onclick="saveDesignAsDraft()">💾 Save Draft</button>
+                    <button class="btn" style="width:auto; padding:6px 12px; background:var(--success); color:#fff; font-size:0.78rem;" onclick="submitWindingDesign()">🚀 Submit Design</button>
+                    <button class="btn" style="width:auto; padding:6px 12px; background:var(--accent); font-size:0.78rem;" onclick="printDesignCard()">🖨️ Print</button>
+                    <button class="btn" style="width:auto; padding:6px 12px; background:var(--danger); font-size:0.78rem;" onclick="closeWindingModalWithAutoDraft()">✕ Close</button>
+                </div>
+            </div>
+
+            <div class="workspace-dual-split">
+                
+                <!-- LEFT PARAMETERS PANE -->
+                <div id="leftParamsPane" class="no-print scroll-pane">
+                    <div class="panel-card">
+                        <div class="panel-card-header-gradient">
+                            <span>Master In-Feed Parameters</span>
+                            <span>⚡ Winding</span>
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Job No:</label>
+                            <input type="text" id="jobNoInput" value="2026" oninput="recalculate()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Customer Name:</label>
+                            <input type="text" id="customerNameInput" value="NTPC" oninput="recalculate()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Design Notes / Remarks:</label>
+                            <textarea id="windingNotes" rows="12" style="width:100%; padding:6px; font-size:0.75rem; border:1px solid var(--border); border-radius:4px;" oninput="recalculate()">1) TYPE OF WINDING: Continuous Disc - CTC
+2) WINDING DIRECTION: DISC : 1-84 LEFT TO RIGHT
+3) ⮡ TRANSPOSITION AT INNER DIAMETER.
+4) ⮤ TRANSPOSITION AT OUTER DIAMETER.
+5) NO. OF PARALLEL CONDUCTORS: 1 FLAT X 1 OVER
+6) RIDEOVER USED AT TRANSPOSITION SHALL BE OF S.C.3.1 PRESSBOARD.
+7) FIRST & LAST 4 DISCS SHALL BE ANCHORED INDIVIDUALLY IN ALTERNATE BAYS BY MEANS OF FIBER REINFORCED PAPER TAPE OR TATRON.
+8) PROVIDE SUITABLE PACKING IN DISCS TO GET THE SPECIFIED RADIAL DEPTH.
+9) a) CONDUCTOR SIZE: BARE: {bareStrain} // ({bareWidth} X {bareThick})-CTC , COVERED : ({covWidth} X {coveredThick})
+   b) NO. OF DRUMS / PHASE = 1, WEIGHT / DRUM = {copperWeight} kg.
+10) PROVIDE SUITABLE PRESSBOARD PACKING WHEREVER REQUIRED TO GET THE UNIFORM SPECIFIED RADIAL DEPTH.
+11) 1mm THICK PRESSBOARD 'C' CHANNEL TO BE PROVIDED BELOW THE LEAD BEND TO COVER THE CONDUCTORS BELOW THE LEAD.
+12) 4 mm RADIAL INSULATION TO BE PROVIDED ON TOP FOR 180MM LENGTH & 4 mm radial insulation at BOTTOM LEAD BEFORE ANCHORING FOR 100mm LENGTH.
+13) CROSS-OVERS ARE SPREADED OVER 1 FIELD = 1 SECTOR.
+14) * 2mm THK HEIGHT ADJUSTMENT BLOCKS TO BE ADDED AT THIS LOCATION ON FORMER.
+15) AFTER WINDING STABILIZATION PROCESS MEASURE WINDING HEIGHT AT 4 LOCATIONS.
+16) AT 2.1 LEAD PROVIDE (2+2 THK DOVETAIL BLK + 2 THICK PACKING PIECE). & AT 2.2 LEAD PROVIDE (2+2 THK DOVETAIL BLK + 2 THICK PACKING PIECE)</textarea>
+                        </div>
+
+                        <div class="highlight-box">
+                            <label style="color:var(--accent); font-weight:700; font-size:0.78rem;">1. Target Winding Turns:</label>
+                            <input type="number" id="targetTurns" value="148.13" step="0.01" oninput="recalculate()">
+                        </div>
+
+                        <div class="highlight-box">
+                            <label style="color:var(--accent); font-weight:700; font-size:0.78rem;">2. Target Discs Count:</label>
+                            <input type="number" id="totalDiscs" value="12" min="1" max="120" oninput="autoGenerateDiscs()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label>3. Total Bay Segments:</label>
+                            <input type="number" id="totalBays" value="32" min="1" oninput="validateBayLimits(); autoGenerateDiscs();">
+                        </div>
+                        
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Parallel Conductors (Routing):</label>
+                            <select id="parallelRouting" onchange="toggleParallelRouting(); recalculate();">
+                                <option value="1" selected>1 (Single)</option>
+                                <option value="2">2 (Twin)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group-calc" id="bayDiffContainer" style="display:none;">
+                            <label style="color:var(--accent); font-weight:700;">Bay Difference (Cond 2 Offset):</label>
+                            <input type="number" id="parallelBayDiff" value="3" step="1" oninput="recalculate()">
+                        </div>
+
+                        <div class="highlight-box">
+                            <label style="color:var(--accent); font-weight:700; font-size:0.78rem;">4. Start Lead Position (Bay Start):</label>
+                            <input type="number" id="currentBay" value="1" min="1" oninput="validateBayLimits(); recalculate();">
+                        </div>
+
+                        <div class="highlight-box" style="background: rgba(16, 185, 129, 0.06); border-color: rgba(16, 185, 129, 0.25);">
+                            <label style="color:var(--success); font-weight:700; font-size:0.78rem;">5. Finish Lead Position (Bay Finish):</label>
+                            <input type="number" id="finishLeadBay" value="5" min="1" oninput="validateBayLimits(); recalculate();" style="font-weight:bold; color:var(--success);">
+                        </div>
+
+                        <div class="highlight-box" style="background: rgba(245, 158, 11, 0.06); border-color: rgba(245, 158, 11, 0.3);">
+                            <label style="color:var(--warning); font-weight:700; font-size:0.78rem;">Start + Finish Lead Extra Length (mm):</label>
+                            <input type="number" id="leadExtraLength" value="1500" step="50" min="0" oninput="recalculate()" style="font-weight:bold; color:var(--warning);">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Room Temperature (°C):</label>
+                            <input type="number" id="roomTempInput" value="30" step="1" oninput="recalculate()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Static End Rings (SER):</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                                <select id="btmSerToggle" onchange="recalculate()">
+                                    <option value="no" selected>No BTM SER</option>
+                                    <option value="yes">Yes BTM SER</option>
+                                </select>
+                                <select id="topSerToggle" onchange="recalculate()">
+                                    <option value="no" selected>No TOP SER</option>
+                                    <option value="yes">Yes TOP SER</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Winding Dummy Strip Option:</label>
+                            <select id="dummyStripToggle" onchange="recalculate()">
+                                <option value="disabled">Disabled (No Dummy Strip)</option>
+                                <option value="enabled" selected>Enabled (Dummy Strip Dotted Line)</option>
+                            </select>
+                        </div>
+
+                        <button class="btn btn-adjust" onclick="autoAdjustTurnsProperly()">⚡ Auto-Adjust Turns to Target</button>
+
+                        <div class="form-group-calc" style="margin-top:10px;">
+                            <label>BTM Coil Block / Insulation (mm):</label>
+                            <input type="text" id="btmBlock" value="25" oninput="recalculate()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Oil Guide Washer Thickness (mm):</label>
+                            <input type="number" id="ogwThickSelect" value="1.5" step="0.1" min="0" oninput="recalculate()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">In-Feed Spacer Thickness (mm):</label>
+                            <input type="text" id="infeedSpacerInput" value="2+2" placeholder="e.g. 2+2" oninput="autoGenerateDiscs()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label>TOP Coil Block / Insulation (mm):</label>
+                            <input type="text" id="topBlock" value="25" oninput="recalculate()">
+                        </div>
+
+                        <div class="highlight-box">
+                            <label style="color:var(--accent); font-weight:700; font-size:0.78rem;">Target COIL ID (mm):</label>
+                            <input type="number" id="coilID" value="510" oninput="recalculate()">
+                        </div>
+
+                        <div class="highlight-box">
+                            <label style="color:var(--accent); font-weight:700; font-size:0.78rem;">Target COIL OD (Max mm):</label>
+                            <input type="number" id="coilOD" value="652.1" step="0.1" oninput="recalculate()">
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Conductor Bare Size (Strain / Width × Thickness):</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px;">
+                                <input type="number" id="bareStrain" value="23" min="1" placeholder="Strain" title="Strains/Strands" oninput="recalculate()">
+                                <input type="number" id="bareWidth" value="5.0" step="0.1" placeholder="Width" title="Bare Width (mm)" oninput="recalculate()">
+                                <input type="number" id="bareThick" value="1.5" step="0.1" placeholder="Thick" title="Bare Thickness (mm)" oninput="recalculate()">
+                            </div>
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Covered Conductor Size (Width × Thickness):</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                                <input type="number" id="covWidth" value="5.6" step="0.1" placeholder="Width" title="Covered Width (mm)" oninput="recalculate()">
+                                <input type="number" id="coveredThick" value="3.83" step="0.01" placeholder="Thick" title="Covered Thickness / Overall (mm)" oninput="recalculate()">
+                            </div>
+                        </div>
+
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Insulation Covering (for Shrinkage):</label>
+                            <input type="number" id="insCoverThick" value="0.8" step="0.01" placeholder="Added Thick (mm)" title="Added Thickness (mm)" oninput="recalculate()" style="width: 100%;">
+                        </div>
+                        
+                        <div class="form-group-calc">
+                            <label style="color:var(--accent); font-weight:700;">Shrinkage Factors (%):</label>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4px;">
+                                <input type="number" id="spacerShrink" value="6" step="0.1" min="0" placeholder="Spacer Shrink %" title="Spacer Shrinkage (%)" oninput="recalculate()">
+                                <input type="number" id="insShrink" value="5" step="0.1" min="0" placeholder="Ins. Shrink %" title="Insulation Shrinkage (%)" oninput="recalculate()">
+                            </div>
+                            <div style="font-size: 0.65rem; color: #64748b; margin-top: 2px;">Left: Spacer % | Right: Insulation %</div>
+                        </div>
+
+                        <button class="btn" style="margin-top:20px; background:var(--success);" onclick="printWindingCard()">🖨️ Winding Card Print</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT SCHEMATIC & TABLES PANE -->
+                <div class="scroll-pane">
+                    <div id="turnAlertBox" class="turn-alert-box alert-success no-print">
+                        <span id="alertMessage">✓ Target Turns Matched Perfectly!</span>
+                        <span id="alertDifference">Diff: 0.00 Turns</span>
+                    </div>
+
+                    <div class="summary-bar no-print">
+                        <div id="summaryLabel1">Discs<span id="lblDiscs" style="color:var(--text-dark)">0</span></div>
+                        <div>Cum. Turns<span id="lblTurns" style="color:var(--accent)">0</span></div>
+                        <div>Target<span id="lblTargetTurns" style="color:#c05621">148.13</span></div>
+                        <div>Diff<span id="lblDiffTurns" style="color:var(--success)">0.00</span></div>
+                        <div>Max OD<span id="lblOD" style="color:var(--accent)">0 mm</span></div>
+                        <div>Shrunk Ht<span id="lblCoilHt" style="color:var(--success)">0 mm</span></div>
+                    </div>
+
+                    <div class="panel-card" style="padding: 12px 14px; background: rgba(2, 132, 199, 0.05); border-left: 4px solid var(--accent);">
+                        <div style="font-size: 0.82rem; font-weight: 800; color: var(--accent); margin-bottom: 6px;">⚡ Calculated Conductor & Electrical Parameters</div>
+                        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px;">
+                            <div>Corner Radius Reduction: <strong id="lblCornerRadius" style="color:var(--text-dark);">0.00 mm</strong> | Single Strand CSA: <strong id="lblSingleCsa" style="color:var(--text-dark);">0.00 mm²</strong> | Total Cross-Sectional Area: <strong id="lblTotalCsa" style="color:var(--text-dark);">0.00 mm²</strong></div>
+                            <div style="display: flex; justify-content: space-between; margin-top: 4px;">
+                                <span>Conductor Length (+Leads): <strong id="lblCondLength" style="color:var(--text-dark);">0.00 m</strong></span>
+                                <span>Copper Weight: <strong id="lblCopperWeight" style="color:var(--text-dark);">0.00 kg</strong></span>
+                            </div>
+                            
+                            <div style="color: #0369a1; margin-top: 4px; border-top: 1px dashed rgba(2, 132, 199, 0.3); padding-top: 6px; font-size: 0.75rem;">
+                                <span>Axial Insulation: <strong id="lblAxialIns">0.00 mm</strong> (Shrink: <strong id="lblInsShrinkVal">0.00 mm</strong>)</span> | 
+                                <span>Axial Spacers: <strong id="lblAxialSpacers">0.00 mm</strong> (Shrink: <strong id="lblSpacerShrinkVal">0.00 mm</strong>)</span> |
+                                <span style="color: var(--danger);">Total Shrinkage: <strong id="lblTotalShrinkageVal">-0.00 mm</strong></span>
+                            </div>
+
+                        </div>
+                        <div style="background: rgba(255, 255, 255, 0.95); padding: 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.78rem; font-weight: 700; display: flex; align-items: center; justify-content: space-between; text-align: center; margin-top: 6px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                            <div style="flex: 1; padding: 0 10px;">
+                                <div style="color: #475569; font-size: 0.75rem;">20°C Resistance:</div>
+                                <strong id="lblCoilResistance20" style="color:var(--accent); font-size: 0.95rem; display: inline-block; margin-top: 2px;">0.0000 Ω</strong>
+                            </div>
+                            <div style="flex: 1; border-left: 1px solid var(--border); border-right: 1px solid var(--border); padding: 0 10px;">
+                                <div style="color: #475569; font-size: 0.75rem;">75°C Resistance:</div>
+                                <strong id="lblCoilResistance75" style="color:var(--accent); font-size: 0.95rem; display: inline-block; margin-top: 2px;">0.0000 Ω</strong>
+                            </div>
+                            <div style="flex: 1; padding: 0 10px;">
+                                <div style="color: #475569; font-size: 0.75rem;">Room (<span id="lblRoomTempVal">30</span>°C) Resistance:</div>
+                                <strong id="lblCoilResistanceRoom" style="color:var(--accent); font-size: 0.95rem; display: inline-block; margin-top: 2px;">0.0000 Ω</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="diagramContainer" class="diagram-card-container" style="background:#fff;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;" class="no-print print-header-hide">
+                            <h4 style="margin:0; color:var(--text-dark); font-size:0.92rem; font-weight:800;" id="schematicCardTitle">WINDING DESIGN SCHEMATIC SHEET (CONTINUOUS DISC)</h4>
+                            
+                            <div style="display:flex; gap:6px; align-items:center; background:var(--bg-light); border:1px solid var(--border); padding:3px 6px; border-radius:6px;">
+                                <label style="font-size:0.75rem; font-weight:700; color:var(--text-dark); margin-right:4px;">Preview Zoom:</label>
+                                <button class="btn" style="width:auto; padding:2px 8px; font-size:0.8rem; background:var(--primary);" onclick="zoomDesign(-20)">🔍 -</button>
+                                <span id="zoomLabel" style="font-size:0.8rem; font-weight:800; min-width:45px; text-align:center;">100%</span>
+                                <button class="btn" style="width:auto; padding:2px 8px; font-size:0.8rem; background:var(--primary);" onclick="zoomDesign(20)">🔍 +</button>
+                                <button class="btn" style="width:auto; padding:2px 8px; font-size:0.75rem; background:var(--secondary);" onclick="zoomDesign(0)">Reset</button>
+                                <button id="fsBtn" class="btn" style="width:auto; padding:2px 8px; font-size:0.75rem; background:var(--primary); margin-left:10px;" onclick="toggleFullScreen()">⛶ Fullscreen</button>
+                            </div>
+                        </div>
+                        
+                        <div class="legend-box no-print print-header-hide">
+                            <div class="legend-item"><div class="leg-line-id"></div><span style="color:#eab308;">I/D Bend (Gold/Yellow Dotted)</span></div>
+                            <div class="legend-item"><div class="leg-line-od"></div><span style="color:#ef4444;">O/D Bend (Red Thick Solid)</span></div>
+                            <div class="legend-item cond2-legend" style="display:none;"><div class="leg-line-id" style="border-top: 3.5px dotted #000;"></div><span style="color:#000;">Cond 2 I/D</span></div>
+                            <div class="legend-item cond2-legend" style="display:none;"><div class="leg-line-od" style="background-color: #3b82f6;"></div><span style="color:#3b82f6;">Cond 2 O/D</span></div>
+                            <div class="legend-item"><span style="display:inline-block; width:12px; height:8px; background:#28a745;"></span><span style="color:#28a745;">Start/Finish</span></div>
+                        </div>
+
+                        <svg id="designCardSvg" viewBox="0 0 1250 500" preserveAspectRatio="xMidYMid meet" style="width: 100%; height: auto; transition: width 0.2s ease-in-out; display: block;"></svg>
+                    </div>
+
+                    <table class="winding-table" id="windingTable">
+                        <thead>
+                            <tr id="windingTableHeaderRow">
+                                <th>Disc #</th>
+                                <th>Full Turns</th>
+                                <th>Bay Drop (N/32)</th>
+                                <th>I/D Bend Range</th>
+                                <th>O/D Bend Range</th>
+                                <th>Turns (Fraction)</th>
+                                <th>Cum. Turns (BTM→TOP)</th>
+                                <th>Spacer (mm)</th>
+                                <th>OGW Tag</th>
+                                <th>Unshrunk Cum. Ht (mm)</th>
+                                <th class="no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. SYSTEM & USER SETTINGS / ADMIN MODAL -->
+    <div id="settingsModal" class="modal-overlay-settings" style="display: none;">
+        <div class="settings-card">
+            <h3>
+                <span>⚙️ System Settings & Admin Access</span> 
+                <button style="background:none; border:none; font-size:1.2rem; cursor:pointer;" onclick="closeSettingsModal()">✕</button>
+            </h3>
+
+            <div class="settings-tabs-bar">
+                <button class="tab-btn active" id="btnTabUser" onclick="switchSettingsTab('userTab', this)">👤 Profile & Security</button>
+                <button class="tab-btn owner-only-tab" id="btnTabAdmin" onclick="switchSettingsTab('adminTab', this)" style="display:none;">🔑 Allow Users Access</button>
+                <button class="tab-btn" id="btnTabTheme" onclick="switchSettingsTab('themeTab', this)">🎨 System Themes & Speed</button>
+            </div>
+            
+            <div id="userTab" class="settings-section-content active">
+                <div class="profile-avatar-preview-box">
+                    <img id="modalAvatarPreview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80" class="preview-avatar-large" alt="Profile Preview">
+                    <div class="file-upload-wrapper">
+                        <label style="font-size:0.75rem; font-weight:700;">Upload Profile Picture:</label>
+                        <input type="file" id="inputAvatarFile" accept="image/*" class="file-upload-input" onchange="handleFileUpload(event)">
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <label>Engineer / User Title:</label>
+                    <input type="text" id="inputUserName" value="Er. KSG">
+                </div>
+
+                <div class="settings-row">
+                    <label>Official Designation:</label>
+                    <input type="text" id="inputUserDesig" value="Chief Design Engineer">
+                </div>
+
+                <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;">
+
+                <h4 style="font-size:0.82rem; font-weight:800; color:var(--text-dark); margin-bottom:6px;">🔒 Reset Security Password</h4>
+                <div class="settings-row"><label>Current Password:</label><input type="password" id="inputCurrentPass" placeholder="••••••••"></div>
+                <div class="settings-row"><label>New Password:</label><input type="password" id="inputNewPass" placeholder="Enter new password"></div>
+                <div class="settings-row"><label>Confirm New Password:</label><input type="password" id="inputConfirmPass" placeholder="Confirm new password"></div>
+            </div>
+
+            <div id="adminTab" class="settings-section-content">
+                <h4 style="font-size:0.82rem; font-weight:800; color:var(--text-dark); margin-bottom:8px;">➕ Create & Allow Access for New Operator</h4>
+                
+                <div class="settings-row"><label>New Operator Username:</label><input type="text" id="adminNewUsername" placeholder="e.g., operator_02"></div>
+                <div class="settings-row"><label>Assign Security Password:</label><input type="password" id="adminNewPassword" placeholder="Set operator password"></div>
+                <div class="settings-row"><label>Role / Designation:</label><input type="text" id="adminNewRole" placeholder="e.g., Winding Technician"></div>
+                <button class="btn" style="background:var(--success); padding:6px 12px; margin-bottom:15px; color:white;" onclick="adminAddNewUser()">Allow & Share Login</button>
+
+                <h4 style="font-size:0.82rem; font-weight:800; color:var(--text-dark); margin-bottom:6px;">📋 Registered Users Directory</h4>
+                <table class="user-mgmt-table">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role / Designation</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userMgmtTableBody"></tbody>
+                </table>
+            </div>
+
+            <div id="themeTab" class="settings-section-content">
+                <div class="settings-row">
+                    <label>Login Background Auto-Rotate Speed:</label>
+                    <select id="settingBgSpeed" onchange="updateSettings()">
+                        <option value="3000">3 Seconds</option>
+                        <option value="5000" selected>5 Seconds (Default)</option>
+                        <option value="10000">10 Seconds</option>
+                        <option value="0">Disabled (Static Image)</option>
+                    </select>
+                </div>
+
+                <div class="settings-row">
+                    <label>Website Gradient Themes (6 Presets):</label>
+                    <div class="theme-swatch-grid">
+                        <div class="theme-swatch swatch-1" onclick="applyGradientPreset('cyber')">Cyber</div>
+                        <div class="theme-swatch swatch-2" onclick="applyGradientPreset('royal')">Royal</div>
+                        <div class="theme-swatch swatch-3" onclick="applyGradientPreset('emerald')">Emerald</div>
+                        <div class="theme-swatch swatch-4" onclick="applyGradientPreset('amber')">Amber</div>
+                        <div class="theme-swatch swatch-5" onclick="applyGradientPreset('violet')">Violet</div>
+                        <div class="theme-swatch swatch-6" onclick="applyGradientPreset('steel')">Steel</div>
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <label>Manual Custom Accent Color:</label>
+                    <div class="manual-color-picker-row" style="display:flex; align-items:center; gap:10px; margin-top:5px;">
+                        <input type="color" id="manualColorPicker" value="#0284c7" onchange="applyManualAccentColor(this.value)" style="width:40px; height:34px; border:none; cursor:pointer;">
+                        <span style="font-size:0.8rem; font-weight:600;" id="manualColorHex">#0284c7</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-footer-btn">
+                <button class="btn" style="background:var(--accent); color:#0f172a;" onclick="saveUserSettings()">Save Changes</button>
+                <button class="btn" style="background:var(--danger);" onclick="closeSettingsModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. FULL-SCREEN INTERACTIVE AUDIT SHEET MODAL -->
+    <div id="fullscreenFormModal" class="fullscreen-entry-modal-overlay" style="z-index: 7000; display: none;">
+        <div class="modal-central-workspace-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:10px; margin-bottom:15px;">
+                <div style="font-size:0.85rem; font-weight:700; color:#64748b; text-transform:uppercase;">Technical Audit Environment</div>
+                <button class="btn" style="width:auto; padding:5px 12px;" onclick="closeAuditModal()">🡨 Return to Dashboard</button>
+            </div>
+
+            <h2 style="color:var(--text-dark); margin-bottom:10px;">Core Flux Density Validation</h2>
+            <div style="font-family:monospace; background:var(--bg-light); padding:8px; border-radius:4px; color:#0369a1; font-weight:bold; margin-bottom:15px;">
+                Flux Density for Rated Voltage & Frequency At Normal Tap
+            </div>
+
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:15px;">
+                <div><label style="font-size:0.75rem; font-weight:bold;">Line Voltage (V):</label><input type="number" id="auditV1" value="33000" style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px;"></div>
+                <div><label style="font-size:0.75rem; font-weight:bold;">LV Turns (N1):</label><input type="number" id="auditN1" value="150" style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px;"></div>
+                <div><label style="font-size:0.75rem; font-weight:bold;">Core Area (m²):</label><input type="number" id="auditAi" value="0.33655" step="0.00001" style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px;"></div>
+                <div><label style="font-size:0.75rem; font-weight:bold;">GTP Target Flux (Tesla):</label><input type="number" id="auditGtp" value="1.72" step="0.01" style="width:100%; padding:6px; border:1px solid var(--border); border-radius:4px;"></div>
+            </div>
+
+            <button class="btn" style="background:var(--success); padding:10px;" onclick="compileAuditReport()">Compile Technical Audit Sheet</button>
+
+            <div id="modalHistoryFeed" style="margin-top:20px;"></div>
+        </div>
+    </div>
+
+    <script>
+        const bgImages = [
+            'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1581092335397-9583fe92d232?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1509391365360-2e959784a276?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1600&q=80',
+            'https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=1600&q=80'
+        ];
+
+        const transformerQuotes = [
+            { text: "Transformers are the silent hearts of the grid, stepping up voltage to cross continents safely.", author: "— High Voltage Engineering" },
+            { text: "Electromagnetic induction converts mechanical work into fluid energy through precision turns.", author: "— Faraday Principle" }
+        ];
+
+        let bgIndex = 0;
+        let quoteIndex = 0;
+        let correctCaptcha = "";
+        let segmentData = [];
+        let autoRotateTimer = null;
+        let bgIntervalMs = 5000;
+        let uploadedAvatarDataUrl = null;
+        let currentSelectedWindingType = "continous_disc";
+        let isOwnerSession = false;
+
+        /* MOVABLE CALENDAR STATE VARIABLES */
+        let calendarYear = new Date().getFullYear();
+        let calendarMonth = new Date().getMonth();
+
+        /* SUBMITTED & DRAFT DESIGN STORAGE */
+        let designRecordsDirectory = [];
+        let activeEditingDesignId = null;
+
+        let systemUsers = [
+            { username: "Adminkeshavsingh", pass: "Ksgart@84", role: "Owner & Chief Design Engineer", active: true, isOwner: true }
+        ];
+
+        let factoryDepartments = [
+            { id: "core", name: "1. CORE ASSEMBLY", notes: "CRGO lamination stacking floor & yoke cutting.", isWinding: false },
+            { id: "wind", name: "2. WINDING SECTOR", notes: "Vertical winding and disc insulation wrapping.", isWinding: true },
+            { id: "cca", name: "3. CCA (CORE-COIL ASSEMBLY)", notes: "Core-Coil Assembly, cleats & lead brazing.", isWinding: false },
+            { id: "tanking", name: "4. TANKING & DRYING", notes: "VPD vacuum drying & tank sealing line.", isWinding: false },
+            { id: "testing", name: "5. TESTING BAY", notes: "High voltage routine & type testing station.", isWinding: false }
+        ];
+
+        function openWindingModal() {
+            activeEditingDesignId = null;
+            document.getElementById("windingGatewayModal").style.display = "flex";
+        }
+
+        function closeWindingGateway() {
+            document.getElementById("windingGatewayModal").style.display = "none";
+        }
+
+        function selectWindingTypeAndOpenPortal(typeKey) {
+            currentSelectedWindingType = typeKey;
+            closeWindingGateway();
+
+            const cardTitle = document.getElementById("schematicCardTitle");
+            const subTitle = document.getElementById("activeWindingSubtitle");
+
+            if (typeKey === 'continous_disc') {
+                cardTitle.innerText = "WINDING DESIGN SCHEMATIC SHEET (CONTINUOUS DISC)";
+                subTitle.innerText = "Continuous Disc Architecture • Disc-by-Disc Turns Adjuster";
+            } else if (typeKey === 'interleaved_disc') {
+                cardTitle.innerText = "WINDING DESIGN SCHEMATIC SHEET (INTERLEAVED DISC)";
+                subTitle.innerText = "Interleaved Disc Architecture • High Impulse Strength Mode";
+            } else if (typeKey === 'helical_screw') {
+                cardTitle.innerText = "WINDING DESIGN SCHEMATIC SHEET (HELICAL / SCREW)";
+                subTitle.innerText = "Helical / Screw Architecture • High Current LV Mode";
+            } else if (typeKey === 'layer_winding') {
+                cardTitle.innerText = "WINDING DESIGN SCHEMATIC SHEET (CYLINDRICAL LAYER)";
+                subTitle.innerText = "Cylindrical Layer Architecture • Distribution Transformer Mode";
+            }
+
+            document.getElementById("windingSuiteModal").style.display = "block";
+            
+            if (activeEditingDesignId === null) {
+                autoGenerateDiscs();
+            } else {
+                recalculate();
+            }
+        }
+
+        function collectCurrentWorkspaceState(statusLabel) {
+            return {
+                id: activeEditingDesignId !== null ? activeEditingDesignId : Date.now(),
+                jobNo: document.getElementById('jobNoInput').value,
+                customer: document.getElementById('customerNameInput').value,
+                type: currentSelectedWindingType,
+                targetTurns: document.getElementById('targetTurns').value,
+                totalDiscs: document.getElementById('totalDiscs').value,
+                totalBays: document.getElementById('totalBays').value,
+                coilID: document.getElementById('coilID').value,
+                coilOD: document.getElementById('coilOD').value,
+                segments: JSON.parse(JSON.stringify(segmentData)),
+                notes: document.getElementById('windingNotes').value,
+                status: statusLabel
+            };
+        }
+
+        function saveDesignAsDraft() {
+            const state = collectCurrentWorkspaceState("DRAFT");
+            upsertDesignRecord(state);
+            renderSubmittedDirectory();
+            alert("Design saved to drafts directory successfully!");
+        }
+
+        function submitWindingDesign() {
+            const state = collectCurrentWorkspaceState("SUBMITTED");
+            upsertDesignRecord(state);
+            renderSubmittedDirectory();
+            alert("Winding design submitted successfully!");
+            closeWindingModal();
+        }
+
+        function closeWindingModalWithAutoDraft() {
+            const state = collectCurrentWorkspaceState("DRAFT");
+            upsertDesignRecord(state);
+            renderSubmittedDirectory();
+            document.getElementById("windingSuiteModal").style.display = "none";
+        }
+
+        function closeWindingModal() {
+            document.getElementById("windingSuiteModal").style.display = "none";
+        }
+
+        function upsertDesignRecord(record) {
+            const idx = designRecordsDirectory.findIndex(d => d.id === record.id);
+            if (idx !== -1) {
+                designRecordsDirectory[idx] = record;
+            } else {
+                designRecordsDirectory.push(record);
+                activeEditingDesignId = record.id;
+            }
+        }
+
+        function modifyDesignRecord(id) {
+            const record = designRecordsDirectory.find(d => d.id === id);
+            if (!record) return;
+
+            activeEditingDesignId = record.id;
+            document.getElementById('jobNoInput').value = record.jobNo;
+            document.getElementById('customerNameInput').value = record.customer;
+            document.getElementById('targetTurns').value = record.targetTurns;
+            document.getElementById('totalDiscs').value = record.totalDiscs;
+            document.getElementById('totalBays').value = record.totalBays;
+            document.getElementById('coilID').value = record.coilID;
+            document.getElementById('coilOD').value = record.coilOD;
+            document.getElementById('windingNotes').value = record.notes;
+            segmentData = JSON.parse(JSON.stringify(record.segments));
+
+            selectWindingTypeAndOpenPortal(record.type);
+        }
+
+        function renderSubmittedDirectory() {
+            const tbody = document.getElementById("submittedDirectoryBody");
+            const badge = document.getElementById("submittedCountBadge");
+            if (!tbody) return;
+
+            badge.innerText = `${designRecordsDirectory.length} Total Records`;
+
+            if (designRecordsDirectory.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: #94a3b8;">No records found. Open Winding Sector to start.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = "";
+            designRecordsDirectory.forEach(item => {
+                const tr = document.createElement("tr");
+                const isDraft = item.status === "DRAFT";
+                tr.innerHTML = `
+                    <td><b>${item.jobNo}</b></td>
+                    <td>${item.customer}</td>
+                    <td>${item.type.replace('_', ' ').toUpperCase()}</td>
+                    <td>${item.targetTurns} Turns / ${item.segments.length} Discs</td>
+                    <td><span class="user-status-badge ${isDraft ? 'status-draft' : 'status-submitted'}">${item.status}</span></td>
+                    <td>
+                        <button class="btn" style="width: auto; padding: 3px 10px; font-size: 0.72rem; background: var(--accent);" onclick="modifyDesignRecord(${item.id})">✏️ Modify Design</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function printDesignCard() {
+            document.body.classList.add('print-mode-design');
+            window.print();
+            document.body.classList.remove('print-mode-design');
+        }
+
+        function printWindingCard() {
+            document.body.classList.add('print-mode-formal');
+            window.print();
+            document.body.classList.remove('print-mode-formal');
+        }
+
+        function handleGlobalSearch(query) {
+            const term = query.trim().toLowerCase();
+            renderDepartments(term);
+        }
+
+        function openSettingsModal(defaultTab = 'userTab') { 
+            if (!isOwnerSession && defaultTab === 'adminTab') {
+                alert("Access Restricted: Only the Owner (Adminkeshavsingh) can manage user accesses.");
+                return;
+            }
+            renderAdminUserTable();
+            document.getElementById("settingsModal").style.display = "flex"; 
+            const targetBtn = defaultTab === 'userTab' ? document.getElementById("btnTabUser") : (defaultTab === 'adminTab' ? document.getElementById("btnTabAdmin") : document.getElementById("btnTabTheme"));
+            if(targetBtn) switchSettingsTab(defaultTab, targetBtn);
+        }
+        function closeSettingsModal() { document.getElementById("settingsModal").style.display = "none"; }
+
+        function switchSettingsTab(tabId, btn) {
+            if (tabId === 'adminTab' && !isOwnerSession) return;
+            document.querySelectorAll(".settings-section-content").forEach(el => el.classList.remove("active"));
+            document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+            document.getElementById(tabId).classList.add("active");
+            btn.classList.add("active");
+        }
+
+        function toggleParallelRouting() {
+            const val = document.getElementById('parallelRouting').value;
+            document.getElementById('bayDiffContainer').style.display = val === '2' ? 'block' : 'none';
+            document.querySelectorAll('.cond2-legend').forEach(el => {
+                el.style.display = val === '2' ? 'flex' : 'none';
+            });
+        }
+
+        function applyGradientPreset(presetKey) {
+            const root = document.documentElement;
+            if (presetKey === 'cyber') {
+                root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0369a1 100%)');
+                root.style.setProperty('--gradient-accent', 'linear-gradient(135deg, #0284c7 0%, #00d2ff 100%)');
+                root.style.setProperty('--gradient-card-header', 'linear-gradient(135deg, #0f172a 0%, #1e293b 100%)');
+                root.style.setProperty('--accent', '#0284c7');
+                root.style.setProperty('--accent-glow', '#00d2ff');
+            } else if (presetKey === 'royal') {
+                root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #4338ca 100%)');
+                root.style.setProperty('--gradient-accent', 'linear-gradient(135deg, #4f46e5 0%, #818cf8 100%)');
+                root.style.setProperty('--gradient-card-header', 'linear-gradient(135deg, #1e1b4b 0%, #312e81 100%)');
+                root.style.setProperty('--accent', '#4f46e5');
+                root.style.setProperty('--accent-glow', '#818cf8');
+            } else if (presetKey === 'emerald') {
+                root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #022c22 0%, #064e3b 50%, #047857 100%)');
+                root.style.setProperty('--gradient-accent', 'linear-gradient(135deg, #059669 0%, #34d399 100%)');
+                root.style.setProperty('--gradient-card-header', 'linear-gradient(135deg, #022c22 0%, #064e3b 100%)');
+                root.style.setProperty('--accent', '#059669');
+                root.style.setProperty('--accent-glow', '#34d399');
+            } else if (presetKey === 'amber') {
+                root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #1c1917 0%, #451a03 50%, #78350f 100%)');
+                root.style.setProperty('--gradient-accent', 'linear-gradient(135deg, #d97706 0%, #fbbf24 100%)');
+                root.style.setProperty('--gradient-card-header', 'linear-gradient(135deg, #1c1917 0%, #451a03 100%)');
+                root.style.setProperty('--accent', '#d97706');
+                root.style.setProperty('--accent-glow', '#fbbf24');
+            } else if (presetKey === 'violet') {
+                root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #581c87 100%)');
+                root.style.setProperty('--gradient-accent', 'linear-gradient(135deg, #9333ea 0%, #e879f9 100%)');
+                root.style.setProperty('--gradient-card-header', 'linear-gradient(135deg, #1e1b4b 0%, #311042 100%)');
+                root.style.setProperty('--accent', '#9333ea');
+                root.style.setProperty('--accent-glow', '#e879f9');
+            } else if (presetKey === 'steel') {
+                root.style.setProperty('--gradient-primary', 'linear-gradient(135deg, #18181b 0%, #27272a 50%, #3f3f46 100%)');
+                root.style.setProperty('--gradient-accent', 'linear-gradient(135deg, #52525b 0%, #a1a1aa 100%)');
+                root.style.setProperty('--gradient-card-header', 'linear-gradient(135deg, #18181b 0%, #27272a 100%)');
+                root.style.setProperty('--accent', '#52525b');
+                root.style.setProperty('--accent-glow', '#a1a1aa');
+            }
+        }
+
+        function applyManualAccentColor(hexVal) {
+            document.documentElement.style.setProperty('--accent', hexVal);
+            document.documentElement.style.setProperty('--accent-glow', hexVal);
+            document.documentElement.style.setProperty('--gradient-accent', `linear-gradient(135deg, ${hexVal} 0%, #ffffff 100%)`);
+            document.getElementById("manualColorHex").innerText = hexVal;
+        }
+
+        function adminAddNewUser() {
+            if (!isOwnerSession) {
+                alert("Unauthorized action. Only the owner can add users.");
+                return;
+            }
+            const uName = document.getElementById("adminNewUsername").value.trim();
+            const uPass = document.getElementById("adminNewPassword").value.trim();
+            const uRole = document.getElementById("adminNewRole").value.trim() || "Operator";
+            if (!uName || !uPass) { alert("Admin error: Please specify both username and password."); return; }
+            systemUsers.push({ username: uName, pass: uPass, role: uRole, active: true, isOwner: false });
+            renderAdminUserTable();
+            alert("New user allowed successfully!");
+        }
+
+        function toggleUserStatus(index) {
+            if (!isOwnerSession) return;
+            systemUsers[index].active = !systemUsers[index].active;
+            renderAdminUserTable();
+        }
+
+        function deleteUser(index) {
+            if (!isOwnerSession) return;
+            if (systemUsers[index].isOwner) {
+                alert("Cannot delete the master owner account.");
+                return;
+            }
+            systemUsers.splice(index, 1);
+            renderAdminUserTable();
+        }
+
+        function renderAdminUserTable() {
+            const tbody = document.getElementById("userMgmtTableBody");
+            if (!tbody) return;
+            tbody.innerHTML = "";
+            systemUsers.forEach((usr, idx) => {
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td><b>${usr.username}</b> ${usr.isOwner ? '(Owner)' : ''}</td>
+                    <td>${usr.role}</td>
+                    <td><span class="user-status-badge ${usr.active ? 'status-active' : 'status-blocked'}">${usr.active ? 'ACTIVE' : 'BLOCKED'}</span></td>
+                    <td>
+                        ${!usr.isOwner ? `
+                            <button style="cursor:pointer; background:none; border:none; color:var(--accent); font-weight:bold; font-size:0.72rem;" onclick="toggleUserStatus(${idx})">${usr.active ? 'Block' : 'Enable'}</button> | 
+                            <button style="cursor:pointer; background:none; border:none; color:red; font-weight:bold; font-size:0.72rem;" onclick="deleteUser(${idx})">Delete</button>
+                        ` : '<i>Protected</i>'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedAvatarDataUrl = e.target.result;
+                    document.getElementById("modalAvatarPreview").src = uploadedAvatarDataUrl;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function saveUserSettings() {
+            const name = document.getElementById("inputUserName").value.trim();
+            const desig = document.getElementById("inputUserDesig").value.trim();
+            if (name) document.getElementById("navUserName").innerText = name;
+            if (desig) document.getElementById("navUserDesig").innerText = desig;
+            if (uploadedAvatarDataUrl) document.getElementById("navAvatarImg").src = uploadedAvatarDataUrl;
+            closeSettingsModal();
+        }
+
+        function updateSettings() {
+            bgIntervalMs = parseInt(document.getElementById("settingBgSpeed").value);
+            startBgAndQuoteRotation();
+        }
+
+        function toggleNightMode() {
+            document.body.classList.toggle("dark-mode");
+            const isDark = document.body.classList.contains("dark-mode");
+            document.getElementById("nightModeIcon").innerText = isDark ? "☀️" : "🌙";
+        }
+
+        function startBgAndQuoteRotation() {
+            if (autoRotateTimer) clearInterval(autoRotateTimer);
+            const loginEl = document.getElementById("loginScreen");
+            const qText = document.getElementById("quoteText");
+            const qAuthor = document.getElementById("quoteAuthor");
+            
+            if (!loginEl) return;
+            
+            loginEl.style.backgroundImage = `url('${bgImages[bgIndex]}')`;
+            if (qText && transformerQuotes[quoteIndex]) {
+                qText.innerText = transformerQuotes[quoteIndex].text;
+                if (qAuthor) qAuthor.innerText = transformerQuotes[quoteIndex].author;
+            }
+
+            if (bgIntervalMs > 0) {
+                autoRotateTimer = setInterval(() => {
+                    bgIndex = (bgIndex + 1) % bgImages.length;
+                    quoteIndex = (quoteIndex + 1) % transformerQuotes.length;
+                    
+                    loginEl.style.backgroundImage = `url('${bgImages[bgIndex]}')`;
+                    if (qText && transformerQuotes[quoteIndex]) {
+                        qText.innerText = transformerQuotes[quoteIndex].text;
+                        if (qAuthor) qAuthor.innerText = transformerQuotes[quoteIndex].author;
+                    }
+                }, bgIntervalMs);
+            }
+        }
+
+        function initClockAndCalendar() {
+            function updateClock() {
+                const now = new Date();
+                const clockEl = document.getElementById("liveClock");
+                const dateEl = document.getElementById("liveDate");
+                if (clockEl) clockEl.innerText = now.toLocaleTimeString();
+                if (dateEl) dateEl.innerText = now.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+            }
+            updateClock();
+            setInterval(updateClock, 1000);
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const monthNames = ["JANUARY", "FEBRUARY", "MARCH", "APRIL", "MAY", "JUNE", "JULY", "AUGUST", "SEPTEMBER", "OCTOBER", "NOVEMBER", "DECEMBER"];
+            const calMonthEl = document.getElementById("calMonthYear");
+            if (calMonthEl) calMonthEl.innerText = `${monthNames[calendarMonth]} ${calendarYear}`;
+
+            const grid = document.getElementById("calendarGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            const dayLabels = ["S", "M", "T", "W", "T", "F", "S"];
+            dayLabels.forEach(d => {
+                const label = document.createElement("div");
+                label.className = "cal-day-name";
+                label.innerText = d;
+                grid.appendChild(label);
+            });
+
+            const firstDayIndex = new Date(calendarYear, calendarMonth, 1).getDay();
+            const daysInMonth = new Date(calendarYear, calendarMonth + 1, 0).getDate();
+            const now = new Date();
+
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyCell = document.createElement("div");
+                emptyCell.className = "cal-date-cell empty";
+                grid.appendChild(emptyCell);
+            }
+
+            for (let day = 1; day <= daysInMonth; day++) {
+                const cell = document.createElement("div");
+                cell.className = "cal-date-cell";
+                if (day === now.getDate() && calendarMonth === now.getMonth() && calendarYear === now.getFullYear()) {
+                    cell.classList.add("today");
+                }
+                cell.innerText = day;
+                grid.appendChild(cell);
+            }
+        }
+
+        function changeMonth(direction) {
+            calendarMonth += direction;
+            if (calendarMonth > 11) {
+                calendarMonth = 0;
+                calendarYear++;
+            } else if (calendarMonth < 0) {
+                calendarMonth = 11;
+                calendarYear--;
+            }
+            renderCalendar();
+        }
+
+        function jumpToCurrentMonth() {
+            const now = new Date();
+            calendarYear = now.getFullYear();
+            calendarMonth = now.getMonth();
+            renderCalendar();
+        }
+
+        function generateCaptcha() {
+            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+            let res = "";
+            for (let i = 0; i < 4; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+            correctCaptcha = res;
+            document.getElementById("captchaDisplay").innerText = res;
+        }
+
+        function handleValidation(e) {
+            e.preventDefault();
+            const uIn = document.getElementById("usr").value.trim();
+            const pIn = document.getElementById("pwd").value;
+            const cIn = document.getElementById("captchaInput").value.trim().toUpperCase();
+            if (cIn !== correctCaptcha) {
+                alert("Security Validation Failed: Invalid CAPTCHA code.");
+                generateCaptcha();
+                return;
+            }
+            const matchedUser = systemUsers.find(u => u.username === uIn && u.pass === pIn);
+            if (!matchedUser || !matchedUser.active) {
+                alert("Access Denied: Invalid credentials or blocked account.");
+                generateCaptcha();
+                return;
+            }
+
+            isOwnerSession = matchedUser.isOwner;
+
+            document.getElementById("navUserName").innerText = matchedUser.username;
+            document.getElementById("navUserDesig").innerText = matchedUser.role;
+
+            // Restrict or expose admin controls based on owner status
+            if (isOwnerSession) {
+                document.getElementById("settingsMenuBtn").style.display = "flex";
+                document.getElementById("addSectorBtn").style.display = "inline-block";
+                document.getElementById("btnTabAdmin").style.display = "inline-block";
+            } else {
+                document.getElementById("settingsMenuBtn").style.display = "flex";
+                document.getElementById("addSectorBtn").style.display = "none";
+                document.getElementById("btnTabAdmin").style.display = "none";
+            }
+
+            showPortal();
+        }
+
+        function showPortal() {
+            document.getElementById("loginScreen").style.display = "none";
+            document.getElementById("portalContent").style.display = "block";
+            initClockAndCalendar();
+            renderDepartments();
+            renderSubmittedDirectory();
+        }
+
+        function terminateSession() {
+            isOwnerSession = false;
+            document.getElementById("portalContent").style.display = "none";
+            document.getElementById("loginScreen").style.display = "flex";
+            generateCaptcha();
+        }
+
+        function validateBayLimits() {
+            const totalBaysInput = document.getElementById('totalBays');
+            const startBayInput = document.getElementById('currentBay');
+            const finishBayInput = document.getElementById('finishLeadBay');
+            
+            let totalBaysParsed = parseInt(totalBaysInput.value);
+            const totalBays = isNaN(totalBaysParsed) ? 32 : totalBaysParsed;
+
+            let startBayParsed = parseInt(startBayInput.value);
+            let startBay = isNaN(startBayParsed) ? 1 : startBayParsed;
+
+            let finishBayParsed = parseInt(finishBayInput.value);
+            let finishBay = isNaN(finishBayParsed) ? 5 : finishBayParsed;
+
+            if (startBay > totalBays) startBayInput.value = totalBays;
+            if (finishBay > totalBays) finishBayInput.value = totalBays;
+
+            startBayInput.max = totalBays;
+            finishBayInput.max = totalBays;
+        }
+
+        function autoGenerateDiscs() {
+            validateBayLimits();
+            let countParsed = parseInt(document.getElementById('totalDiscs').value);
+            const count = isNaN(countParsed) ? 12 : countParsed;
+
+            let defaultSpacerVal = document.getElementById('infeedSpacerInput') ? document.getElementById('infeedSpacerInput').value : "2+2";
+
+            segmentData = [];
+            for (let i = 0; i < count; i++) {
+                let defaultOgw = "*";
+                if (i < 4 || i >= count - 4) {
+                    defaultOgw = "#";
+                } else if (i % 6 === 0) {
+                    defaultOgw = (i % 12 === 0) ? "OGW-I/D" : "OGW-O/D";
+                }
+
+                let isTopDisc = (i === count - 1);
+
+                segmentData.push({
+                    fullTurns: 12,
+                    bayDrop: (i % 2 === 0) ? 22 : 0,
+                    spacer: isTopDisc ? "" : defaultSpacerVal,
+                    ogw: isTopDisc ? "*" : defaultOgw
+                });
+            }
+            renderTable();
+        }
+
+        function autoAdjustTurnsProperly() {
+            let targetTurnsParsed = parseFloat(document.getElementById('targetTurns').value);
+            const targetTurns = isNaN(targetTurnsParsed) ? 148.13 : targetTurnsParsed;
+
+            let totalBaysParsed = parseInt(document.getElementById('totalBays').value);
+            const totalBays = isNaN(totalBaysParsed) ? 32 : totalBaysParsed;
+
+            const count = segmentData.length;
+
+            if (count === 0 || targetTurns <= 0) return;
+
+            let baseFullTurns = Math.floor(targetTurns / count);
+            let remainderFrac = targetTurns - (baseFullTurns * count);
+            let totalFractionalBays = Math.round(remainderFrac * totalBays);
+
+            let baseBayDrop = Math.floor(totalFractionalBays / count);
+            let extraBayDrops = totalFractionalBays % count;
+
+            for (let i = 0; i < count; i++) {
+                segmentData[i].fullTurns = baseFullTurns;
+                segmentData[i].bayDrop = baseBayDrop + (i < extraBayDrops ? 1 : 0);
+            }
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            if(!tbody) return;
+            
+            let totalBaysParsed = parseInt(document.getElementById('totalBays').value);
+            const totalBays = isNaN(totalBaysParsed) ? 32 : totalBaysParsed;
+
+            tbody.innerHTML = '';
+
+            for (let i = segmentData.length - 1; i >= 0; i--) {
+                let seg = segmentData[i];
+                let tr = document.createElement('tr');
+                let labelTag = (i === 0) ? ' (BTM Start)' : (i === segmentData.length - 1 ? ' (TOP Finish)' : '');
+
+                let isTopDisc = (i === segmentData.length - 1);
+                
+                let spacerHTML = isTopDisc ? `<span style="color:#94a3b8; font-weight:bold;">-</span>` 
+                    : `<input type="text" class="in-num" value="${seg.spacer || ''}" oninput="updateSeg(${i}, 'spacer', this.value)">`;
+                
+                let ogwHTML = isTopDisc ? `<span style="color:#94a3b8; font-weight:bold;">-</span>` 
+                    : `<select class="select-tag" onchange="updateSeg(${i}, 'ogw', this.value)">
+                            <option value="*" ${seg.ogw === '*' ? 'selected' : ''}>* (None)</option>
+                            <option value="OGW-I/D" ${seg.ogw === 'OGW-I/D' ? 'selected' : ''}>OGW-I/D</option>
+                            <option value="OGW-O/D" ${seg.ogw === 'OGW-O/D' ? 'selected' : ''}>OGW-O/D</option>
+                            <option value="#" ${seg.ogw === '#' ? 'selected' : ''}>#</option>
+                        </select>`;
+
+                tr.innerHTML = `
+                    <td><b>Disc ${i + 1}${labelTag}</b></td>
+                    <td><input type="number" class="in-num" value="${seg.fullTurns}" oninput="updateSeg(${i}, 'fullTurns', this.value)"></td>
+                    <td><input type="number" class="in-num" value="${seg.bayDrop}" min="0" max="${totalBays}" oninput="updateBayDrop(${i}, this.value)"></td>
+                    <td id="idBend_${i}" class="bend-id">-</td>
+                    <td id="odBend_${i}" class="bend-od">-</td>
+                    <td id="calcTurns_${i}">0</td>
+                    <td id="cumTurns_${i}" style="font-weight:bold; color:var(--primary);">0</td>
+                    <td>${spacerHTML}</td>
+                    <td>${ogwHTML}</td>
+                    <td id="totalHeight_${i}">0</td>
+                    <td class="no-print"><button style="color:red; cursor:pointer; border:none; background:none;" onclick="deleteSeg(${i})">✕</button></td>
+                `;
+                tbody.appendChild(tr);
+            }
+            recalculate();
+        }
+
+        function updateSeg(index, field, val) {
+            if (field === 'ogw' || field === 'spacer') {
+                segmentData[index][field] = val;
+            } else {
+                let numVal = parseFloat(val);
+                segmentData[index][field] = isNaN(numVal) ? 0 : numVal;
+            }
+            recalculate();
+        }
+
+        function updateBayDrop(index, val) {
+            let numVal = parseFloat(val);
+            segmentData[index].bayDrop = isNaN(numVal) ? 0 : numVal;
+            recalculate();
+        }
+
+        function deleteSeg(index) { segmentData.splice(index, 1); renderTable(); }
+        function formatBayRange(startBay, totalBays) { 
+            if (totalBays === 0) return "-";
+            let b1 = ((startBay - 1) % totalBays) + 1;
+            let b2 = (b1 % totalBays) + 1;
+            return `${b1}-${b2}`; 
+        }
+
+        function getCornerRadius(t) {
+            if (t <= 1.00) return 0.5 * t;
+            if (t <= 1.60) return 0.5;
+            if (t <= 2.24) return 0.65;
+            if (t <= 3.55) return 0.80;
+            if (t <= 5.60) return 1.00;
+            return 1.25;
+        }
+
+        function makeLine(x1, y1, x2, y2, stroke, width, dash) {
+            let l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+            l.setAttribute('x1', x1); l.setAttribute('y1', y1);
+            l.setAttribute('x2', x2); l.setAttribute('y2', y2);
+            l.setAttribute('stroke', stroke); l.setAttribute('stroke-width', width);
+            if(dash) l.setAttribute('stroke-dasharray', dash);
+            return l;
+        }
+
+        function makeText(x, y, txt, sizeStr, weight, align) {
+            let scaleEl = document.getElementById('svgTextScale');
+            let scale = scaleEl ? (parseFloat(scaleEl.value) || 1) : 1;
+            
+            let t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            t.setAttribute('x', x); t.setAttribute('y', y);
+            t.setAttribute('font-size', (parseFloat(sizeStr) * scale));
+            if(weight) t.setAttribute('font-weight', weight);
+            if(align) t.setAttribute('text-anchor', align);
+            t.setAttribute('fill', '#000');
+            t.textContent = txt;
+            return t;
+        }
+
+        function parseBlockText(valStr) {
+            valStr = String(valStr).trim();
+            if(!valStr) return "0 mm";
+            if(valStr.includes('+')) {
+                let sum = valStr.split('+').reduce((acc, val) => acc + (parseFloat(val) || 0), 0);
+                return `${valStr} = ${sum} mm`;
+            }
+            return `${valStr} mm`;
+        }
+
+        function splitTextIntoLines(text, maxChars) {
+            let words = text.split(' ');
+            let lines = [];
+            let currentLine = '';
+            
+            words.forEach(word => {
+                if (word === '') return;
+                if ((currentLine + word).length > maxChars) {
+                    if (currentLine.trim()) lines.push(currentLine);
+                    let leadingMatch = text.match(/^\s*/);
+                    let leadingSpaces = leadingMatch ? leadingMatch[0] : '';
+                    currentLine = leadingSpaces + word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine.trim()) lines.push(currentLine);
+            return lines.length ? lines : [""];
+        }
+
+        /* MAIN SCHEMATIC ENGINE */
+        function drawUnfoldedDesignCard(startLeadBay, totalBays, totalCoilHeight, coilID, displayOD, runningTurns, unshrunkTotalHeight, totalShrinkageAmount, copperWeightKg) {
+            const svg = document.getElementById('designCardSvg');
+            if (!svg) return;
+            svg.innerHTML = '';
+
+            const discCount = segmentData.length;
+            if (discCount === 0 || totalBays === 0) return;
+
+            const isDummyEnabled = (document.getElementById('dummyStripToggle').value === 'enabled');
+            const isBtmSER = (document.getElementById('btmSerToggle').value === 'yes');
+            const isTopSER = (document.getElementById('topSerToggle').value === 'yes');
+            const parallelRouting = parseInt(document.getElementById('parallelRouting').value) || 1;
+            const parallelBayDiff = parseInt(document.getElementById('parallelBayDiff').value) || 1;
+
+            const marginX = 40, width = 640;
+            const discRowH = 18;   
+            const gapH = 6;        
+            const pitch = discRowH + gapH;
+            
+            let bStrain = document.getElementById('bareStrain').value || 0;
+            let bWidth = parseFloat(document.getElementById('bareWidth').value || 0).toFixed(1);
+            let bThick = parseFloat(document.getElementById('bareThick').value || 0).toFixed(1);
+            let cWidth = parseFloat(document.getElementById('covWidth').value || 0).toFixed(2);
+            let cThick = parseFloat(document.getElementById('coveredThick').value || 0).toFixed(2);
+            let notesTextRaw = document.getElementById('windingNotes').value || "";
+            
+            notesTextRaw = notesTextRaw.replace('{bareStrain}', bStrain)
+                                       .replace('{bareWidth}', bWidth)
+                                       .replace('{bareThick}', bThick)
+                                       .replace('{covWidth}', cWidth)
+                                       .replace('{coveredThick}', cThick)
+                                       .replace('{copperWeight}', (copperWeightKg || 0).toFixed(2));
+
+            let notesArrayRaw = notesTextRaw.split('\n').filter(n => n.trim() !== '');
+            let leftNotes = [];
+            let rightNotes = [];
+            let splitTriggered = false;
+
+            notesArrayRaw.forEach((note) => {
+                let match = note.match(/^(\d+)\s*\)/);
+                if (match && parseInt(match[1]) >= 10) splitTriggered = true;
+                
+                let wrappedLines = splitTextIntoLines(note, 52);
+                
+                if (splitTriggered) {
+                    rightNotes.push(...wrappedLines);
+                } else {
+                    leftNotes.push(...wrappedLines);
+                }
+            });
+
+            let maxNotesLines = Math.max(leftNotes.length, rightNotes.length);
+            let notesHeight = (maxNotesLines > 0 ? (maxNotesLines * 12 + 40) : 0);
+
+            const contentH = discCount * pitch - gapH; 
+            const marginTop = 90;
+            
+            const requiredBottomMargin = Math.max(300, notesHeight + 60);
+            const marginBottom = requiredBottomMargin; 
+            let height = gridTopY = marginTop;
+            height = gridTopY + contentH + marginBottom;
+            
+            svg.setAttribute('viewBox', `0 0 1250 ${height}`);
+
+            const gridBtmY = gridTopY + contentH;
+            const gridW = width / totalBays;
+            
+            let bayOrder = [];
+            let halfBays = Math.floor(totalBays / 2);
+            for (let i = 0; i < totalBays; i++) {
+                let val = halfBays + i;
+                if (val > totalBays) val -= totalBays;
+                bayOrder.push(val);
+            }
+            bayOrder.push(bayOrder[0]);
+
+            function getBayBorderX(bayNum) {
+                let normalized = (((bayNum - 1) % totalBays) + totalBays) % totalBays + 1;
+                let idx = bayOrder.lastIndexOf(normalized);
+                return marginX + (idx === -1 ? 0 : idx) * gridW;
+            }
+
+            function getDiscY(discIdx) {
+                return (contentH + marginTop) - (discIdx * pitch) - (discRowH / 2);
+            }
+
+            const tx0 = marginX + width + 10;
+            const tx1 = tx0 + 40;  
+            const tx2 = tx1 + 80;  
+            const tx3 = tx2 + 80;  
+            const tx4 = tx3 + 260; 
+
+            let tableTopLineY = gridTopY - 30;
+            
+            svg.appendChild(makeLine(tx0, tableTopLineY, tx4, tableTopLineY, '#000', '1'));
+            svg.appendChild(makeLine(marginX, gridBtmY, tx4, gridBtmY, '#000', '1')); 
+            svg.appendChild(makeLine(tx3, gridTopY, tx4, gridTopY, '#000', '1'));
+
+            let jobNo = document.getElementById('jobNoInput').value || '2026';
+            let custName = document.getElementById('customerNameInput').value || 'NTPC';
+            svg.appendChild(makeText(marginX, 22, `JOB NO: ${jobNo}  |  CUSTOMER: ${custName}`, '11', 'bold', 'start'));
+
+            let headerY = tableTopLineY + 14;
+            svg.appendChild(makeText((tx0 + tx1)/2, headerY, "Disc", '9.5', 'bold', 'middle'));
+            svg.appendChild(makeText((tx1 + tx2)/2, headerY, "Turns / Drop", '9.5', 'bold', 'middle'));
+            svg.appendChild(makeText((tx2 + tx3)/2, headerY, "Cum. Turns", '9.5', 'bold', 'middle'));
+            svg.appendChild(makeText((tx3 + tx4)/2, headerY, "Block / Spacer Details", '9.5', 'bold', 'middle'));
+
+            let btmBlockCellH = 30;
+            let extendedGridBtmY = gridBtmY + btmBlockCellH;
+
+            let tableColsXLeft = [tx0, tx1, tx2];
+            tableColsXLeft.forEach(cx => {
+                svg.appendChild(makeLine(cx, tableTopLineY, cx, gridBtmY, '#000', '1'));
+            });
+            
+            let tableColsXRight = [tx3, tx4];
+            tableColsXRight.forEach(cx => {
+                svg.appendChild(makeLine(cx, tableTopLineY, cx, extendedGridBtmY, '#000', '1'));
+            });
+
+            svg.appendChild(makeLine(tx3, extendedGridBtmY, tx4, extendedGridBtmY, '#000', '1'));
+
+            let runningTurnsDraw = 0;
+            let ogwThickParsed = parseFloat(document.getElementById('ogwThickSelect').value);
+            const ogwThick = isNaN(ogwThickParsed) ? 0 : ogwThickParsed;
+
+            for (let d = 0; d < discCount; d++) {
+                let discCenterY = getDiscY(d);
+                let discBtmY = discCenterY + (discRowH / 2);
+                let discTopY = discCenterY - (discRowH / 2);
+
+                let seg = segmentData[d];
+                let bDrop = isNaN(parseFloat(seg.bayDrop)) ? 0 : parseFloat(seg.bayDrop);
+                let fTurns = isNaN(parseFloat(seg.fullTurns)) ? 0 : parseFloat(seg.fullTurns);
+
+                const fracTurn = totalBays > 0 ? (bDrop / totalBays) : 0;
+                const netTurns = fTurns + fracTurn;
+                runningTurnsDraw += netTurns;
+
+                svg.appendChild(makeLine(marginX, discTopY, tx3, discTopY, '#000', '1'));
+                if (d > 0) { 
+                    svg.appendChild(makeLine(marginX, discBtmY, tx3, discBtmY, '#000', '1'));
+                }
+
+                if (d < discCount) { 
+                    svg.appendChild(makeLine(tx3, discCenterY, tx4, discCenterY, '#000', '1'));
+                }
+
+                svg.appendChild(makeText(marginX - 15, discCenterY + 3, (d + 1) + "'", '9', 'bold', 'middle'));
+                svg.appendChild(makeText((tx0+tx1)/2, discCenterY + 3, (d + 1) + "'", '9', 'bold', 'middle'));
+                svg.appendChild(makeText((tx1+tx2)/2, discCenterY + 3, `${fTurns} ${bDrop}/${totalBays}`, '9', 'normal', 'middle'));
+                svg.appendChild(makeText((tx2+tx3)/2, discCenterY + 3, runningTurnsDraw.toFixed(2), '9', 'bold', 'middle'));
+
+                if (d < discCount - 1) {
+                    let gapCenterY = discTopY - (gapH / 2);
+                    let spacerText = seg.spacer || "0";
+                    if (seg.ogw && seg.ogw !== '*') {
+                        if (seg.ogw === '#') {
+                            spacerText = `${spacerText} #`;
+                        } else {
+                            spacerText = `${spacerText} ${seg.ogw}+${ogwThick}`;
+                        }
+                    }
+                    svg.appendChild(makeText((tx3+tx4)/2, gapCenterY + 3, spacerText, '8.5', 'bold', 'middle'));
+                }
+            }
+            
+            svg.appendChild(makeLine(tx3, getDiscY(discCount-1), tx4, getDiscY(discCount-1), '#000', '1'));
+
+            let topCellCenterY = (gridTopY + getDiscY(discCount-1)) / 2;
+            let topBlockStr = document.getElementById('topBlock').value;
+            svg.appendChild(makeText((tx3 + tx4)/2, topCellCenterY + 3, "TOP Block = " + parseBlockText(topBlockStr), '9.5', 'bold', 'middle'));
+
+            let btmBlockStr = document.getElementById('btmBlock').value;
+            let btmCellCenterY = gridBtmY + (btmBlockCellH / 2);
+            svg.appendChild(makeText((tx3 + tx4)/2, btmCellCenterY + 3, "BTM Block = " + parseBlockText(btmBlockStr), '9.5', 'bold', 'middle'));
+
+            let btmBayNumY = gridBtmY + 12;
+            let topBayNumY = gridTopY - 8;
+
+            for (let b = 0; b <= totalBays; b++) {
+                let x = marginX + b * gridW;
+                
+                svg.appendChild(makeLine(x, gridTopY, x, gridBtmY, '#000', '1'));
+
+                if (isDummyEnabled && b < totalBays) {
+                    let dummyX = x + (gridW / 2);
+                    svg.appendChild(makeLine(dummyX, gridTopY, dummyX, gridBtmY, '#475569', '1.5', '2,2'));
+                }
+            }
+
+            svg.appendChild(makeLine(marginX, gridTopY, marginX, gridBtmY, '#000', '1'));
+
+            let splitIndex = bayOrder.indexOf(totalBays); 
+            let clX = marginX + (splitIndex + 0.5) * gridW;
+
+            if (isBtmSER) {
+                let serY = gridBtmY + 2;
+                let serShape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                serShape.setAttribute('x', marginX); serShape.setAttribute('y', serY);
+                serShape.setAttribute('width', width); serShape.setAttribute('height', 8);
+                serShape.setAttribute('rx', 4); serShape.setAttribute('fill', 'none');
+                serShape.setAttribute('stroke', '#000'); serShape.setAttribute('stroke-width', '2');
+                svg.appendChild(serShape);
+                svg.appendChild(makeText(clX - 10, serY + 7, "SER", '8', 'bold', 'end'));
+                btmBayNumY += 10;
+            }
+
+            if (isTopSER) {
+                let serY = gridTopY - 10;
+                let serShape = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                serShape.setAttribute('x', marginX); serShape.setAttribute('y', serY);
+                serShape.setAttribute('width', width); serShape.setAttribute('height', 8);
+                serShape.setAttribute('rx', 4); serShape.setAttribute('fill', 'none');
+                serShape.setAttribute('stroke', '#000'); serShape.setAttribute('stroke-width', '2');
+                svg.appendChild(serShape);
+                svg.appendChild(makeText(clX - 10, serY + 7, "SER", '8', 'bold', 'end'));
+                topBayNumY -= 10;
+            }
+
+            let currentBayPos = startLeadBay;
+            for (let i = 0; i < discCount; i++) {
+                let seg = segmentData[i];
+                let bDrop = isNaN(parseFloat(seg.bayDrop)) ? 0 : parseFloat(seg.bayDrop);
+                let nextBayPos = currentBayPos + bDrop;
+                let discY = getDiscY(i);
+                let isID = (i % 2 === 0);
+
+                if (i < discCount - 1) {
+                    let nextDiscY = getDiscY(i + 1);
+                    
+                    let mainBorderX = getBayBorderX(nextBayPos);
+                    let bendTargetX = isDummyEnabled ? (mainBorderX - gridW / 2) : mainBorderX;
+                    
+                    let b1_x1 = Math.max(marginX, bendTargetX - 10);
+                    let b1_x2 = Math.min(marginX + width, bendTargetX + 10);
+
+                    let bendPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                    let pathData = `M ${b1_x1} ${discY} L ${bendTargetX} ${discY} L ${bendTargetX} ${nextDiscY} L ${b1_x2} ${nextDiscY}`;
+                    bendPath.setAttribute('d', pathData);
+                    bendPath.setAttribute('fill', 'none');
+                    bendPath.setAttribute('stroke', isID ? '#eab308' : '#ef4444');
+                    bendPath.setAttribute('stroke-width', isID ? '3' : '3.5');
+                    if (isID) bendPath.setAttribute('stroke-dasharray', '4,4');
+                    svg.appendChild(bendPath);
+                    
+                    if (parallelRouting === 2) {
+                        let nextBayPos2 = nextBayPos + parallelBayDiff;
+                        let mainBorderX2 = getBayBorderX(nextBayPos2);
+                        let bendTargetX2 = isDummyEnabled ? (mainBorderX2 - gridW / 2) : mainBorderX2;
+                        
+                        let b2_x1 = Math.max(marginX, bendTargetX2 - 10);
+                        let b2_x2 = Math.min(marginX + width, bendTargetX2 + 10);
+
+                        let bendPath2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                        let pathData2 = `M ${b2_x1} ${discY} L ${bendTargetX2} ${discY} L ${bendTargetX2} ${nextDiscY} L ${b2_x2} ${nextDiscY}`;
+                        bendPath2.setAttribute('d', pathData2);
+                        bendPath2.setAttribute('fill', 'none');
+                        bendPath2.setAttribute('stroke', isID ? '#000000' : '#3b82f6');
+                        bendPath2.setAttribute('stroke-width', isID ? '3' : '3.5');
+                        if (isID) bendPath2.setAttribute('stroke-dasharray', '4,4');
+                        svg.appendChild(bendPath2);
+                    }
+                }
+                currentBayPos = nextBayPos;
+            }
+
+            let startNormalized = totalBays > 0 ? (((startLeadBay - 1) % totalBays) + 1) : startLeadBay;
+            let startBayIdx = bayOrder.indexOf(startNormalized);
+            if (startBayIdx !== -1) {
+                let startX = marginX + startBayIdx * gridW; 
+                let startY = getDiscY(0);
+                let startCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                startCircle.setAttribute('cx', startX); startCircle.setAttribute('cy', startY); startCircle.setAttribute('r', '4.5');
+                startCircle.setAttribute('fill', '#28a745'); startCircle.setAttribute('stroke', '#fff'); startCircle.setAttribute('stroke-width', '1');
+                svg.appendChild(startCircle);
+            }
+
+            let topDiscIdx = discCount - 1;
+            let finishNormalized = totalBays > 0 ? (((currentBayPos - 1) % totalBays) + 1) : currentBayPos;
+            let finishBayIdx = bayOrder.indexOf(finishNormalized);
+            if (finishBayIdx !== -1) {
+                let finishX = marginX + finishBayIdx * gridW; 
+                let finishY = getDiscY(topDiscIdx);
+                let finishCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                finishCircle.setAttribute('cx', finishX); finishCircle.setAttribute('cy', finishY); finishCircle.setAttribute('r', '4.5');
+                finishCircle.setAttribute('fill', '#dc3545'); finishCircle.setAttribute('stroke', '#fff'); finishCircle.setAttribute('stroke-width', '1');
+                svg.appendChild(finishCircle);
+            }
+
+            let clLineBtmExt = gridBtmY + (isBtmSER ? 45 : 30);
+            svg.appendChild(makeLine(clX, tableTopLineY - 15, clX, clLineBtmExt, '#000', '1.5', '10,4,2,4'));
+
+            let leadStartY = gridBtmY - (discRowH / 2);
+            let leadDropY = gridBtmY + (isBtmSER ? 32 : 20);
+            
+            let leadPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            leadPath.setAttribute('d', `M ${clX} ${leadStartY} L ${clX} ${leadDropY} L ${clX + 25} ${leadDropY}`);
+            leadPath.setAttribute('fill', 'none'); leadPath.setAttribute('stroke', '#333'); leadPath.setAttribute('stroke-width', '3');
+            svg.appendChild(leadPath);
+            
+            let arrowBtm = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            arrowBtm.setAttribute('points', `${clX + 25},${leadDropY - 3} ${clX + 31},${leadDropY} ${clX + 25},${leadDropY + 3}`);
+            arrowBtm.setAttribute('fill', '#333');
+            svg.appendChild(arrowBtm);
+            
+            let leadTopY = gridTopY + (discRowH / 2);
+            let leadUpY = gridTopY - (isTopSER ? 30 : 20);
+            
+            let leadTopPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            leadTopPath.setAttribute('d', `M ${clX} ${leadTopY} L ${clX} ${leadUpY} L ${clX + 25} ${leadUpY}`);
+            leadTopPath.setAttribute('fill', 'none'); leadTopPath.setAttribute('stroke', '#333'); leadTopPath.setAttribute('stroke-width', '3');
+            svg.appendChild(leadTopPath);
+            
+            let arrowTop = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
+            arrowTop.setAttribute('points', `${clX + 25},${leadUpY - 3} ${clX + 31},${leadUpY} ${clX + 25},${leadUpY + 3}`);
+            arrowTop.setAttribute('fill', '#333');
+            svg.appendChild(arrowTop);
+            
+            let clTextBtm = makeText(clX, clLineBtmExt - 5, "C/L", '8', 'bold', 'middle');
+            clTextBtm.setAttribute('transform', `rotate(-90, ${clX}, ${clLineBtmExt - 5})`);
+            svg.appendChild(clTextBtm);
+
+            for (let b = 0; b <= totalBays; b++) {
+                let x = marginX + b * gridW;
+                if (b <= totalBays) {
+                    let bayNum = b < totalBays ? bayOrder[b] : bayOrder[0];
+
+                    let bgBtm = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    bgBtm.setAttribute('x', x - 6); bgBtm.setAttribute('y', btmBayNumY - 7.5);
+                    bgBtm.setAttribute('width', 12); bgBtm.setAttribute('height', 9);
+                    bgBtm.setAttribute('fill', '#fff');
+                    svg.appendChild(bgBtm);
+                    svg.appendChild(makeText(x, btmBayNumY, bayNum, '8', 'bold', 'middle'));
+
+                    let bgTop = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+                    bgTop.setAttribute('x', x - 6); bgTop.setAttribute('y', topBayNumY - 7.5);
+                    bgTop.setAttribute('width', 12); bgTop.setAttribute('height', 9);
+                    bgTop.setAttribute('fill', '#fff');
+                    svg.appendChild(bgTop);
+                    svg.appendChild(makeText(x, topBayNumY, bayNum, '8', 'bold', 'middle'));
+                }
+            }
+
+            svg.appendChild(makeText(clX + 35, leadDropY + 3, "LEAD 2.2", '8', 'bold', 'start'));
+            svg.appendChild(makeText(clX + 5, leadDropY - 5, "START", '8', 'bold', 'start'));
+            svg.appendChild(makeText(clX - 5, leadDropY - 5, "BOTTOM", '8', 'bold', 'end'));
+
+            svg.appendChild(makeText(clX + 35, leadUpY + 3, "LEAD 2.1", '8', 'bold', 'start'));
+            svg.appendChild(makeText(clX + 5, leadUpY + 12, "FINISH", '8', 'bold', 'start'));
+            svg.appendChild(makeText(clX - 5, leadUpY + 12, "TOP", '8', 'bold', 'end'));
+
+            let notesStartY = clLineBtmExt + 15;
+            let noteScale = parseFloat(document.getElementById('svgTextScale').value || 1);
+            let fontSize = 8.5 * noteScale;
+            let lineHeight = 12 * noteScale;
+
+            if (leftNotes.length > 0 || rightNotes.length > 0) {
+                let noteTitle = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                noteTitle.setAttribute('x', marginX); noteTitle.setAttribute('y', notesStartY);
+                noteTitle.setAttribute('font-size', (10 * noteScale)); 
+                noteTitle.setAttribute('font-weight', 'bold');
+                noteTitle.setAttribute('text-decoration', 'underline');
+                noteTitle.textContent = "NOTES:";
+                svg.appendChild(noteTitle);
+
+                let col1X = marginX;
+                let col2X = marginX + 310;
+                let currentY1 = notesStartY + lineHeight + 3;
+                let currentY2 = notesStartY + lineHeight + 3;
+
+                leftNotes.forEach(line => {
+                    let noteLine = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    noteLine.setAttribute('x', col1X); 
+                    noteLine.setAttribute('y', currentY1);
+                    noteLine.setAttribute('font-size', fontSize);
+                    noteLine.textContent = line;
+                    svg.appendChild(noteLine);
+                    currentY1 += lineHeight;
+                });
+
+                rightNotes.forEach(line => {
+                    let noteLine = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                    noteLine.setAttribute('x', col2X); 
+                    noteLine.setAttribute('y', currentY2);
+                    noteLine.setAttribute('font-size', fontSize);
+                    noteLine.textContent = line;
+                    svg.appendChild(noteLine);
+                    currentY2 += lineHeight;
+                });
+            }
+
+            let tableX = tx0;
+            let tableY = notesStartY;
+            
+            let summaryTitle = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            summaryTitle.setAttribute('x', tableX); summaryTitle.setAttribute('y', tableY);
+            summaryTitle.setAttribute('font-size', (10 * parseFloat(document.getElementById('svgTextScale').value || 1)));
+            summaryTitle.setAttribute('font-weight', 'bold');
+            summaryTitle.setAttribute('text-decoration', 'underline');
+            summaryTitle.textContent = "WINDING SUMMARY:";
+            svg.appendChild(summaryTitle);
+
+            let tableBodyY = tableY + 10;
+            let rowH = 16;
+            let col1W = 120;
+            let col2W = 80;
+            let tabW = col1W + col2W;
+
+            let radialDepthVal = (displayOD - coilID) / 2;
+
+            let summaryData = [
+                { label: "Coil ID", value: (coilID || 0) + " mm" },
+                { label: "Coil OD (Max)", value: (displayOD || 0).toFixed(1) + " mm" },
+                { label: "Radial Depth", value: (radialDepthVal > 0 ? radialDepthVal.toFixed(1) : "0.0") + " mm" },
+                { label: "Total Turns", value: (runningTurns || 0).toFixed(2) },
+                { label: "Total Discs", value: discCount },
+                { label: "Unshrunk Height", value: (unshrunkTotalHeight || 0).toFixed(2) + " mm" },
+                { label: "Shrunk Height", value: (totalCoilHeight || 0).toFixed(2) + " mm" }
+            ];
+
+            let numRows = summaryData.length;
+
+            svg.appendChild(makeLine(tableX, tableBodyY, tableX + tabW, tableBodyY, '#000', '1'));
+
+            summaryData.forEach((row, idx) => {
+                let currentY = tableBodyY + (idx + 1) * rowH;
+                svg.appendChild(makeLine(tableX, currentY, tableX + tabW, currentY, '#000', '1'));
+                svg.appendChild(makeText(tableX + 5, currentY - 5, row.label, '8.5', 'bold', 'start'));
+                
+                let txt = makeText(tableX + col1W + 5, currentY - 5, row.value, '8.5', 'normal', 'start');
+                if (row.label === "Shrunk Height") txt.setAttribute('fill', '#28a745');
+                svg.appendChild(txt);
+            });
+
+            svg.appendChild(makeLine(tableX, tableBodyY, tableX, tableBodyY + (numRows * rowH), '#000', '1'));
+            svg.appendChild(makeLine(tableX + col1W, tableBodyY, tableX + col1W, tableBodyY + (numRows * rowH), '#000', '1'));
+            svg.appendChild(makeLine(tableX + tabW, tableBodyY, tableX + tabW, tableBodyY + (numRows * rowH), '#000', '1'));
+
+            let circleCx = tableX + tabW + 140; 
+            let circleCy = tableY + 105; 
+            let outerR = 70;
+            let innerR = 58;
+
+            svg.appendChild(makeText(circleCx, circleCy + outerR + 28, "LEAD BAY CIRCLE DIAGRAM (TOP VIEW)", '9', 'bold', 'middle'));
+
+            svg.appendChild(makeLine(circleCx - outerR - 20, circleCy, circleCx + outerR + 20, circleCy, '#cbd5e0', '1', '10,5,2,5'));
+            svg.appendChild(makeLine(circleCx, circleCy - outerR - 20, circleCx, circleCy + outerR + 20, '#cbd5e0', '1', '10,5,2,5'));
+
+            let cOuter = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            cOuter.setAttribute('cx', circleCx); cOuter.setAttribute('cy', circleCy); cOuter.setAttribute('r', outerR);
+            cOuter.setAttribute('stroke', '#475569'); cOuter.setAttribute('stroke-width', '1.5'); cOuter.setAttribute('fill', 'none');
+            svg.appendChild(cOuter);
+
+            let cInner = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+            cInner.setAttribute('cx', circleCx); cInner.setAttribute('cy', circleCy); cInner.setAttribute('r', innerR);
+            cInner.setAttribute('stroke', '#475569'); cInner.setAttribute('stroke-width', '1.5'); cInner.setAttribute('fill', 'none');
+            svg.appendChild(cInner);
+
+            let angleID = -35 * (Math.PI / 180);
+            svg.appendChild(makeLine(circleCx, circleCy, circleCx + innerR * Math.cos(angleID), circleCy + innerR * Math.sin(angleID), '#94a3b8', '1'));
+            let txtID = makeText(circleCx + (innerR * 0.55) * Math.cos(angleID), circleCy + (innerR * 0.55) * Math.sin(angleID) - 4, `COIL ID - Ø${(coilID || 0).toFixed(0)}`, '7', 'bold', 'middle');
+            txtID.setAttribute('transform', `rotate(-35, ${circleCx + (innerR * 0.55) * Math.cos(angleID)}, ${circleCy + (innerR * 0.55) * Math.sin(angleID) - 4})`);
+            txtID.setAttribute('fill', '#475569');
+            svg.appendChild(txtID);
+
+            let angleOD = -15 * (Math.PI / 180);
+            svg.appendChild(makeLine(circleCx, circleCy, circleCx + outerR * Math.cos(angleOD), circleCy + outerR * Math.sin(angleOD), '#94a3b8', '1'));
+            let txtOD = makeText(circleCx + (outerR * 0.55) * Math.cos(angleOD), circleCy + (outerR * 0.55) * Math.sin(angleOD) - 4, `COIL OD - Ø${(displayOD || 0).toFixed(1)}`, '7', 'bold', 'middle');
+            txtOD.setAttribute('transform', `rotate(-15, ${circleCx + (outerR * 0.55) * Math.cos(angleOD)}, ${circleCy + (outerR * 0.55) * Math.sin(angleOD) - 4})`);
+            txtOD.setAttribute('fill', '#475569');
+            svg.appendChild(txtOD);
+
+            let angleStep = 360 / totalBays;
+            svg.appendChild(makeText(circleCx, circleCy + 28, `${angleStep.toFixed(1)}°`, '7.5', 'bold', 'middle'));
+            
+            let arcRad = 25;
+            let bay1Angle = 90 * (Math.PI / 180);
+            let bayLastAngle = (90 + angleStep) * (Math.PI / 180);
+            
+            let ax1 = circleCx + arcRad * Math.cos(bayLastAngle);
+            let ay1 = circleCy + arcRad * Math.sin(bayLastAngle);
+            let ax2 = circleCx + arcRad * Math.cos(bay1Angle);
+            let ay2 = circleCy + arcRad * Math.sin(bay1Angle);
+            
+            let arcPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            arcPath.setAttribute('d', `M ${ax1} ${ay1} A ${arcRad} ${arcRad} 0 0 0 ${ax2} ${ay2}`);
+            arcPath.setAttribute('fill', 'none');
+            arcPath.setAttribute('stroke', '#94a3b8');
+            arcPath.setAttribute('stroke-width', '1');
+            svg.appendChild(arcPath);
+
+            svg.appendChild(makeLine(circleCx, circleCy, circleCx + innerR * Math.cos(bayLastAngle), circleCy + innerR * Math.sin(bayLastAngle), '#cbd5e0', '1', '5,5'));
+            svg.appendChild(makeLine(circleCx, circleCy, circleCx + innerR * Math.cos(bay1Angle), circleCy + innerR * Math.sin(bay1Angle), '#cbd5e0', '1', '5,5'));
+
+            let normStart = totalBays > 0 ? (((startLeadBay - 1) % totalBays) + 1) : startLeadBay;
+            let normFinish = totalBays > 0 ? (((currentBayPos - 1) % totalBays) + 1) : currentBayPos;
+
+            for (let i = 1; i <= totalBays; i++) {
+                let bayCenterAngleDeg = 90 + (angleStep / 2) - (i - 1) * angleStep; 
+                let bayCenterAngleRad = bayCenterAngleDeg * (Math.PI / 180);
+
+                let sp1Rad = (90 - (i - 1) * angleStep) * (Math.PI / 180);
+                let sp2Rad = (90 - i * angleStep) * (Math.PI / 180);
+
+                svg.appendChild(makeLine(circleCx + innerR * Math.cos(sp1Rad), circleCy + innerR * Math.sin(sp1Rad), circleCx + outerR * Math.cos(sp1Rad), circleCy + outerR * Math.sin(sp1Rad), '#94a3b8', '1.5'));
+                svg.appendChild(makeLine(circleCx + innerR * Math.cos(sp2Rad), circleCy + innerR * Math.sin(sp2Rad), circleCx + outerR * Math.cos(sp2Rad), circleCy + outerR * Math.sin(sp2Rad), '#94a3b8', '1.5'));
+
+                let txNum = circleCx + (outerR + 11) * Math.cos(bayCenterAngleRad);
+                let tyNum = circleCy + (outerR + 11) * Math.sin(bayCenterAngleRad);
+                let textNode = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+                textNode.setAttribute('x', txNum); textNode.setAttribute('y', tyNum + 2.5);
+                textNode.setAttribute('font-size', (7.5 * parseFloat(document.getElementById('svgTextScale').value || 1)));
+                textNode.setAttribute('font-weight', (i === normStart || i === normFinish) ? 'bold' : 'normal');
+                textNode.setAttribute('text-anchor', 'middle');
+                textNode.setAttribute('fill', (i === normStart) ? '#16a34a' : (i === normFinish ? '#dc2626' : '#475569'));
+                textNode.textContent = i;
+                svg.appendChild(textNode);
+
+                if (i === normStart) {
+                    let lx1 = circleCx + innerR * Math.cos(bayCenterAngleRad);
+                    let ly1 = circleCy + innerR * Math.sin(bayCenterAngleRad);
+                    let lx2 = circleCx + (outerR + 16) * Math.cos(bayCenterAngleRad);
+                    let ly2 = circleCy + (outerR + 16) * Math.sin(bayCenterAngleRad);
+                    svg.appendChild(makeLine(lx1, ly1, lx2, ly2, '#16a34a', '3.5'));
+                    
+                    let markerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    markerCircle.setAttribute('cx', lx2); markerCircle.setAttribute('cy', ly2); markerCircle.setAttribute('r', '4');
+                    markerCircle.setAttribute('fill', '#16a34a');
+                    svg.appendChild(markerCircle);
+                }
+                
+                if (i === normFinish) {
+                    let fx1 = circleCx + innerR * Math.cos(bayCenterAngleRad);
+                    let fy1 = circleCy + innerR * Math.sin(bayCenterAngleRad);
+                    let fx2 = circleCx + (outerR + 16) * Math.cos(bayCenterAngleRad);
+                    let fy2 = circleCy + (outerR + 16) * Math.sin(bayCenterAngleRad);
+                    svg.appendChild(makeLine(fx1, fy1, fx2, fy2, '#dc2626', '3.5'));
+
+                    let markerCircle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                    markerCircle.setAttribute('cx', fx2); markerCircle.setAttribute('cy', fy2); markerCircle.setAttribute('r', '4');
+                    markerCircle.setAttribute('fill', '#dc2626');
+                    svg.appendChild(markerCircle);
+                }
+            }
+        }
+
+        function renderDepartments(filterQuery = "") {
+            const container = document.getElementById("departmentsGridContainer");
+            if (!container) return;
+            container.innerHTML = "";
+            factoryDepartments.forEach((dept, index) => {
+                if (filterQuery && !dept.name.toLowerCase().includes(filterQuery) && !dept.notes.toLowerCase().includes(filterQuery)) {
+                    return;
+                }
+                const card = document.createElement("div");
+                card.className = "dept-rectangular-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="dept-card-top-row">
+                            <span class="dept-title-tag">${dept.name}</span>
+                            <span class="dept-status-badge">ACTIVE</span>
+                        </div>
+                        <div class="dept-card-body-text">
+                            <div class="editable-drawer-block" ${isOwnerSession ? 'contenteditable="true" onblur="factoryDepartments['+index+'].notes=this.innerText"' : ''}>${dept.notes}</div>
+                        </div>
+                    </div>
+                    <div class="dept-card-action-bar">
+                        ${dept.isWinding ? 
+                            `<button class="btn-dept-action" onclick="openWindingModal()">⚡ Open Winding Suite Workspace</button>` : 
+                            `<button class="btn-dept-action" onclick="alert('Opening details for ${dept.name}')">Open Department Suite</button>`
+                        }
+                        ${isOwnerSession ? `<button class="btn-dept-delete" onclick="deleteDepartmentBlock(${index})">✕</button>` : ''}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function addNewDepartmentBlock() {
+            if (!isOwnerSession) return;
+            factoryDepartments.push({ id: "custom_" + Date.now(), name: "NEW SECTOR", notes: "Operational parameters...", isWinding: false });
+            renderDepartments();
+        }
+
+        function deleteDepartmentBlock(index) {
+            if (!isOwnerSession) return;
+            factoryDepartments.splice(index, 1);
+            renderDepartments();
+        }
+
+        function openAuditModal() { document.getElementById("fullscreenFormModal").style.display = "block"; }
+        function closeAuditModal() { document.getElementById("fullscreenFormModal").style.display = "none"; }
+
+        function compileAuditReport() {
+            const v1 = parseFloat(document.getElementById("auditV1").value);
+            const n1 = parseFloat(document.getElementById("auditN1").value);
+            const ai = parseFloat(document.getElementById("auditAi").value);
+            const gtp = parseFloat(document.getElementById("auditGtp").value);
+
+            const vPhase = (v1 / Math.sqrt(3)).toFixed(2);
+            const vpt = (vPhase / n1).toFixed(2);
+            const flux = (vpt / (4.44 * 50 * ai)).toFixed(2);
+
+            const feed = document.getElementById("modalHistoryFeed");
+            feed.innerHTML = `
+                <div class="blueprint-report-container">
+                    <div style="font-weight:bold; font-size:1.1rem; border-bottom:1px solid #000; padding-bottom:5px; margin-bottom:10px;">
+                        Flux Density Validation Audit Sheet :-
+                    </div>
+                    <table class="blueprint-data-table">
+                        <tr><td>1. LV Line Voltage</td><td>= ${v1} V</td></tr>
+                        <tr><td>2. LV Phase Voltage</td><td>= ${vPhase} V</td></tr>
+                        <tr><td>3. Volts Per Turn (E_t)</td><td>= ${vpt} V/turn</td></tr>
+                        <tr><td><b>4. Calculated Flux Density</b></td><td>= <b style="color:var(--accent); font-size:1.1rem;">${flux} Tesla</b></td></tr>
+                    </table>
+                    <div style="border:1px solid #000; padding:6px; font-weight:bold; text-align:center;">
+                        Guaranteed Flux Density As Per GTP is ${gtp} T
+                    </div>
+                </div>
+            `;
+        }
+
+        function recalculate() {
+            validateBayLimits();
+            
+            let targetTurnsVal = parseFloat(document.getElementById('targetTurns').value);
+            const targetTurns = isNaN(targetTurnsVal) ? 0 : targetTurnsVal;
+            
+            let coilIDVal = parseFloat(document.getElementById('coilID').value);
+            const coilID = isNaN(coilIDVal) ? 0 : coilIDVal;
+            
+            let coilODInputVal = parseFloat(document.getElementById('coilOD').value);
+            const targetCoilOD = isNaN(coilODInputVal) ? 0 : coilODInputVal;
+            
+            let totalBaysVal = parseInt(document.getElementById('totalBays').value);
+            const totalBays = isNaN(totalBaysVal) ? 32 : totalBaysVal;
+            
+            let startLeadBayVal = parseInt(document.getElementById('currentBay').value);
+            const startLeadBay = isNaN(startLeadBayVal) ? 1 : startLeadBayVal;
+            
+            let finishLeadBayVal = parseInt(document.getElementById('finishLeadBay').value);
+            const finishLeadBay = isNaN(finishLeadBayVal) ? 5 : finishLeadBayVal;
+            
+            let parallelRoutingVal = parseInt(document.getElementById('parallelRouting').value);
+            const parallelRouting = isNaN(parallelRoutingVal) ? 1 : parallelRoutingVal;
+            const radialStrands = 1;
+            
+            let btmBlockStr = document.getElementById('btmBlock').value.trim();
+            const btmBlock = btmBlockStr.includes('+') ? btmBlockStr.split('+').reduce((a, b) => a + (parseFloat(b)||0), 0) : (parseFloat(btmBlockStr)||0);
+            
+            let topBlockStr = document.getElementById('topBlock').value.trim();
+            const topBlock = topBlockStr.includes('+') ? topBlockStr.split('+').reduce((a, b) => a + (parseFloat(b)||0), 0) : (parseFloat(topBlockStr)||0);
+            
+            let ogwThickVal = parseFloat(document.getElementById('ogwThickSelect').value);
+            const ogwThick = isNaN(ogwThickVal) ? 0 : ogwThickVal;
+
+            let spacerShrinkVal = parseFloat(document.getElementById('spacerShrink').value);
+            const spacerShrink = isNaN(spacerShrinkVal) ? 0 : spacerShrinkVal;
+            
+            let insShrinkVal = parseFloat(document.getElementById('insShrink').value);
+            const insShrink = isNaN(insShrinkVal) ? 0 : insShrinkVal;
+
+            let bareStrainVal = parseFloat(document.getElementById('bareStrain').value);
+            const bareStrain = isNaN(bareStrainVal) ? 0 : bareStrainVal;
+            
+            let bareWidthVal = parseFloat(document.getElementById('bareWidth').value);
+            const bareWidth = isNaN(bareWidthVal) ? 0 : bareWidthVal;
+            
+            let bareThickVal = parseFloat(document.getElementById('bareThick').value);
+            const bareThick = isNaN(bareThickVal) ? 0 : bareThickVal;
+            
+            let covWidthVal = parseFloat(document.getElementById('covWidth').value);
+            const covWidth = isNaN(covWidthVal) ? 0 : covWidthVal;
+            
+            let coveredThickVal = parseFloat(document.getElementById('coveredThick').value);
+            const coveredThick = isNaN(coveredThickVal) ? 0 : coveredThickVal;
+            
+            let insCoverThickVal = document.getElementById('insCoverThick').value;
+            let insCoverThick = insCoverThickVal !== "" ? parseFloat(insCoverThickVal) : 0; 
+            if (isNaN(insCoverThick) || insCoverThick < 0) insCoverThick = 0;
+
+            let leadExtraLengthMmVal = parseFloat(document.getElementById('leadExtraLength').value);
+            const leadExtraLengthMm = isNaN(leadExtraLengthMmVal) ? 0 : leadExtraLengthMmVal;
+            const leadExtraLengthM = leadExtraLengthMm / 1000;
+            
+            let roomTempVal = parseFloat(document.getElementById('roomTempInput').value);
+            const roomTemp = isNaN(roomTempVal) ? 30 : roomTempVal;
+
+            document.getElementById('lblRoomTempVal').innerText = roomTemp;
+
+            let shrunkCoveredThick = coveredThick - (insCoverThick * (insShrink / 100));
+
+            let r = getCornerRadius(bareThick);
+            let maxR = Math.min(bareWidth / 2, bareThick / 2);
+            let effectiveR = Math.min(r, maxR);
+            let singleStrandCsa = (bareWidth * bareThick) - (4 - Math.PI) * (effectiveR * effectiveR);
+            let totalCsa = singleStrandCsa * bareStrain * parallelRouting;
+
+            let totalPaperHeight = segmentData.length * insCoverThick;
+            let totalPaperShrinkAmount = totalPaperHeight * (insShrink / 100);
+            
+            let totalSpacerHeight = 0;
+            let totalSpacerShrinkAmount = 0;
+
+            let runningTurns = 0, runningHeight = 0, unshrunkRunningHeight = 0, maxOD = coilID, currentBayPos = startLeadBay;
+
+            for (let i = 0; i < segmentData.length; i++) {
+                let seg = segmentData[i];
+                let fTurns = isNaN(parseFloat(seg.fullTurns)) ? 0 : parseFloat(seg.fullTurns);
+                let bDrop = isNaN(parseFloat(seg.bayDrop)) ? 0 : parseFloat(seg.bayDrop);
+
+                const fractionalTurn = totalBays > 0 ? (bDrop / totalBays) : 0;
+                const netTurns = fTurns + fractionalTurn;
+                runningTurns += netTurns;
+
+                const radialBuildup = netTurns * covWidth * radialStrands;
+                const discOD = coilID + (2 * radialBuildup);
+                if (discOD > maxOD) maxOD = discOD;
+
+                let numSpacer = 0;
+                
+                if (i < segmentData.length - 1) {
+                    if (typeof seg.spacer === 'string' && seg.spacer.includes('+')) {
+                        numSpacer = seg.spacer.split('+').reduce((acc, val) => {
+                            let parsedVal = parseFloat(val);
+                            return acc + (isNaN(parsedVal) ? 0 : parsedVal);
+                        }, 0);
+                    } else {
+                        let parsedVal = parseFloat(seg.spacer);
+                        numSpacer = isNaN(parsedVal) ? 0 : parsedVal;
+                    }
+
+                    if (seg.ogw && seg.ogw !== '*' && seg.ogw !== '#') {
+                        numSpacer += ogwThick;
+                    }
+                }
+
+                totalSpacerHeight += numSpacer;
+                let shrunkSpacer = numSpacer * (1 - (spacerShrink / 100));
+                totalSpacerShrinkAmount += (numSpacer * (spacerShrink / 100));
+
+                let shrunkCoveredThick = coveredThick - (insCoverThick * (insShrink / 100));
+
+                unshrunkRunningHeight += (coveredThick + numSpacer);
+                runningHeight += (shrunkCoveredThick + shrunkSpacer);
+
+                let prevBayPos = currentBayPos;
+                let nextBayPos = prevBayPos + bDrop;
+                let bendRangeStr = formatBayRange(nextBayPos, totalBays);
+
+                let idBendText = (i % 2 === 0) ? bendRangeStr : "-";
+                let odBendText = (i % 2 !== 0) ? bendRangeStr : "-";
+
+                currentBayPos = nextBayPos;
+
+                let calcTurnsElem = document.getElementById(`calcTurns_${i}`);
+                let cumTurnsElem = document.getElementById(`cumTurns_${i}`);
+                let totalHeightElem = document.getElementById(`totalHeight_${i}`);
+                let idBendElem = document.getElementById(`idBend_${i}`);
+                let odBendElem = document.getElementById(`odBend_${i}`);
+
+                if (calcTurnsElem) calcTurnsElem.innerText = `${fTurns} ${bDrop}/${totalBays}`;
+                if (cumTurnsElem) cumTurnsElem.innerText = runningTurns.toFixed(2);
+                if (totalHeightElem) totalHeightElem.innerText = unshrunkRunningHeight.toFixed(2);
+                if (idBendElem) idBendElem.innerText = idBendText;
+                if (odBendElem) odBendElem.innerText = odBendText;
+            }
+
+            let finalBayNorm = totalBays > 0 ? (((currentBayPos - 1) % totalBays) + 1) : currentBayPos;
+            const finishLeadField = document.getElementById('finishLeadBay');
+            if (finishLeadField && document.activeElement !== finishLeadField) {
+                finishLeadField.value = finalBayNorm;
+            }
+
+            const totalCoilHeight = runningHeight;
+            const unshrunkTotalHeight = unshrunkRunningHeight;
+            const diffTurns = runningTurns - targetTurns;
+            const totalShrinkageAmount = totalPaperShrinkAmount + totalSpacerShrinkAmount;
+
+            document.getElementById('lblDiscs').innerText = segmentData.length;
+            document.getElementById('lblTurns').innerText = runningTurns.toFixed(2);
+            document.getElementById('lblTargetTurns').innerText = targetTurns.toFixed(2);
+            document.getElementById('lblDiffTurns').innerText = (diffTurns >= 0 ? "+" : "") + diffTurns.toFixed(2);
+            document.getElementById('lblOD').innerText = maxOD.toFixed(1) + " mm";
+            document.getElementById('lblCoilHt').innerText = totalCoilHeight.toFixed(2) + " mm";
+
+            const lblAxialIns = document.getElementById('lblAxialIns');
+            const lblInsShrinkVal = document.getElementById('lblInsShrinkVal');
+            const lblAxialSpacers = document.getElementById('lblAxialSpacers');
+            const lblSpacerShrinkVal = document.getElementById('lblSpacerShrinkVal');
+            const lblTotalShrinkageVal = document.getElementById('lblTotalShrinkageVal');
+
+            if(lblAxialIns) lblAxialIns.innerText = totalPaperHeight.toFixed(2) + " mm";
+            if(lblInsShrinkVal) lblInsShrinkVal.innerText = "-" + totalPaperShrinkAmount.toFixed(2) + " mm";
+            if(lblAxialSpacers) lblAxialSpacers.innerText = totalSpacerHeight.toFixed(2) + " mm";
+            if(lblSpacerShrinkVal) lblSpacerShrinkVal.innerText = "-" + totalSpacerShrinkAmount.toFixed(2) + " mm";
+            if(lblTotalShrinkageVal) lblTotalShrinkageVal.innerText = "-" + totalShrinkageAmount.toFixed(2) + " mm";
+
+            let meanDiameterM = ((coilID + targetCoilOD) / 2) / 1000;
+            let meanTurnLengthM = Math.PI * meanDiameterM;
+            let totalConductorLengthM = (meanTurnLengthM * runningTurns) + leadExtraLengthM;
+
+            let r20Resistivity = 0.017241;
+            let resistance20 = totalCsa > 0 ? (r20Resistivity * totalConductorLengthM) / totalCsa : 0;
+            let estimatedResistance75 = resistance20 * (234.5 + 75) / (234.5 + 20);
+            let estimatedResistanceRoom = resistance20 * (234.5 + roomTemp) / (234.5 + 20);
+
+            let copperWeightKg = (totalConductorLengthM * totalCsa * 8.89) / 1000;
+
+            const lblCornerRadiusEl = document.getElementById('lblCornerRadius');
+            const lblSingleCsaEl = document.getElementById('lblSingleCsa');
+            const lblTotalCsaEl = document.getElementById('lblTotalCsa');
+            const lblCondLenEl = document.getElementById('lblCondLength');
+            const lblCopperWeightEl = document.getElementById('lblCopperWeight');
+            const lblRes75El = document.getElementById('lblCoilResistance75');
+            const lblRes20El = document.getElementById('lblCoilResistance20');
+            const lblResRoomEl = document.getElementById('lblCoilResistanceRoom');
+
+            if (lblCornerRadiusEl) lblCornerRadiusEl.innerText = effectiveR.toFixed(2) + " mm";
+            if (lblSingleCsaEl) lblSingleCsaEl.innerText = singleStrandCsa.toFixed(2) + " mm²";
+            if (lblTotalCsaEl) lblTotalCsaEl.innerText = totalCsa.toFixed(2) + " mm²";
+            if (lblCondLenEl) lblCondLenEl.innerText = totalConductorLengthM.toFixed(2) + " m";
+            if (lblCopperWeightEl) lblCopperWeightEl.innerText = copperWeightKg.toFixed(2) + " kg";
+            if (lblRes75El) lblRes75El.innerText = estimatedResistance75.toFixed(4) + " Ω";
+            if (lblRes20El) lblRes20El.innerText = resistance20.toFixed(4) + " Ω";
+            if (lblResRoomEl) lblResRoomEl.innerText = estimatedResistanceRoom.toFixed(4) + " Ω";
+
+            const alertBox = document.getElementById('turnAlertBox');
+            const alertMsg = document.getElementById('alertMessage');
+            const alertDiff = document.getElementById('alertDifference');
+            
+            if (alertBox && alertMsg && alertDiff) {
+                if (Math.abs(diffTurns) < 0.01) {
+                    alertBox.className = "turn-alert-box alert-success";
+                    alertMsg.innerHTML = "✓ Target Turns Matched Perfectly!";
+                    alertDiff.innerText = "Diff: 0.00 Turns";
+                } else if (diffTurns > 0) {
+                    alertBox.className = "turn-alert-box alert-danger";
+                    alertMsg.innerHTML = "⚠️ WARNING: Cumulative Turns Exceed Target!";
+                    alertDiff.innerText = `+${diffTurns.toFixed(2)} Turns Over Target`;
+                } else {
+                    alertBox.className = "turn-alert-box alert-warning";
+                    alertMsg.innerHTML = "⚠️ WARNING: Total Turns Under Target Limit!";
+                    alertDiff.innerText = `${diffTurns.toFixed(2)} Turns Short of Target`;
+                }
+            }
+
+            drawUnfoldedDesignCard(startLeadBay, totalBays, totalCoilHeight, coilID, targetCoilOD, runningTurns, unshrunkTotalHeight, totalShrinkageAmount, copperWeightKg);
+        }
+
+        let currentDesignZoom = 100;
+
+        function zoomDesign(delta) {
+            const svg = document.getElementById('designCardSvg');
+            if (!svg) return;
+
+            if (delta === 0) {
+                currentDesignZoom = 100;
+            } else {
+                currentDesignZoom += delta;
+                if (currentDesignZoom < 50) currentDesignZoom = 50;
+                if (currentDesignZoom > 300) currentDesignZoom = 300;
+            }
+
+            document.getElementById('zoomLabel').innerText = currentDesignZoom + '%';
+            svg.style.width = currentDesignZoom + '%';
+        }
+
+        function toggleFullScreen() {
+            const elem = document.getElementById("diagramContainer");
+            if (!document.fullscreenElement) {
+                if (elem.requestFullscreen) {
+                    elem.requestFullscreen().catch(err => {
+                        alert(`Error attempting to enable fullscreen mode: ${err.message}`);
+                    });
+                } else if (elem.webkitRequestFullscreen) {
+                    elem.webkitRequestFullscreen();
+                } else if (elem.msRequestFullscreen) {
+                    elem.msRequestFullscreen();
+                }
+            } else {
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) {
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) {
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+            const btn = document.getElementById('fsBtn');
+            if (document.fullscreenElement) {
+                btn.innerText = "✖ Exit Fullscreen";
+                btn.style.background = "var(--danger)";
+            } else {
+                btn.innerText = "⛶ Fullscreen";
+                btn.style.background = "var(--primary)";
+            }
+        });
+
+        window.onload = function() {
+            generateCaptcha();
+            startBgAndQuoteRotation();
+        };
+    </script>
+</body>
+</html>
